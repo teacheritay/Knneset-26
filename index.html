@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ממשלת ישראל ה-38 | הרכב השרים, רקע וזיהוי פוליטי</title>
+    <!-- טעינת Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- טעינת גופנים עבריים נקיים ומודרניים (Heebo & Assistant) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Assistant', 'Heebo', 'sans-serif'],
+                        heading: ['Heebo', 'Assistant', 'sans-serif'],
+                    },
+                    colors: {
+                        stateBlue: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            600: '#1d4ed8',
+                            800: '#1e3a8a',
+                            900: '#172554',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* הבטחת גלילה חלקה ופתוחה לחלוטין בנייד וב-WebView */
+        html, body {
+            height: auto !important;
+            min-height: 100%;
+            overflow-y: auto !important;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
+
+        /* שיפור קריאות לטקסטים עשירים ומרובי פסקאות */
+        .rich-text {
+            font-size: 15.5px;
+            line-height: 1.68;
+        }
+        @media (min-width: 1024px) {
+            .rich-text {
+                font-size: 16px;
+                line-height: 1.7;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-200 selection:text-blue-900">
+
+    <!-- סרגל עליון קומפקטי ונגלל (אינו sticky ואינו חוסם את המסך בנייד) -->
+    <header class="bg-gradient-to-l from-slate-900 via-blue-950 to-slate-900 text-white shadow-md border-b border-blue-800/40">
+        <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-7">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-[11px] sm:text-xs font-medium mb-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        הכנסת ה-26 וממשלת ישראל ה-38 | הושבעה ב-10.12.2026
+                    </div>
+                    <h1 class="font-heading text-xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
+                        ממשלת ישראל ה-38 והכנסת ה-26 – המדריך המלא
+                    </h1>
+                    <p class="mt-1 text-slate-300 text-xs sm:text-sm max-w-3xl leading-snug">
+                        הרכב השרים המלא, האופוזיציה והמפלגות הערביות, מאזן הכוחות בכנסת ומנוע חוקי המשחק הפוליטיים.
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 self-start md:self-center">
+                    <button id="copyTableBtn" onclick="copyFilteredSummary()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-medium transition duration-200 shadow-sm cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                        <span id="copyBtnLabel">העתק רשימה</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- סרגל ניווט עליון קומפקטי (גריד 2 עמודות בנייד כדי לחסוך גובה, שורה אחת במחשב) -->
+            <nav aria-label="ניווט ראשי" class="mt-4 pt-3.5 border-t border-white/15 grid grid-cols-2 lg:flex lg:flex-wrap gap-2">
+                <button id="tab-gov" onclick="switchMainTab('gov', true)" class="px-3 sm:px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-white text-blue-950 shadow-md transition flex items-center justify-center lg:justify-start gap-1.5 cursor-pointer text-center">
+                    <span>🏛️</span>
+                    <span>הממשלה ה-38 (23)</span>
+                </button>
+                <button id="tab-opp" onclick="switchMainTab('opp', true)" class="px-3 sm:px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-white/10 hover:bg-white/20 text-white border border-white/15 transition flex items-center justify-center lg:justify-start gap-1.5 cursor-pointer text-center">
+                    <span>⚖️</span>
+                    <span>אופוזיציה וערביות</span>
+                </button>
+                <button id="tab-macro" onclick="switchMainTab('macro', true)" class="px-3 sm:px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-white/10 hover:bg-white/20 text-white border border-white/15 transition flex items-center justify-center lg:justify-start gap-1.5 cursor-pointer text-center">
+                    <span>📊</span>
+                    <span>תמונת מאקרו (120)</span>
+                </button>
+                <button id="tab-rules" onclick="switchMainTab('rules', true)" class="px-3 sm:px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-white/10 hover:bg-white/20 text-white border border-white/15 transition flex items-center justify-center lg:justify-start gap-1.5 cursor-pointer text-center">
+                    <span>⚙️</span>
+                    <span>חוקי המשחק וסימולטור</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- הודעת מערכת (Toast) להעתקה -->
+    <div id="toastNotification" class="fixed bottom-5 left-5 z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5 text-sm font-medium">
+        <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        <span id="toastMessage">הנתונים הועתקו ללוח!</span>
+    </div>
+
+    <!-- חלונית פרופיל מלא (Modal) לקריאה ממוקדת של שר/ה או ח"כ -->
+    <div id="profileModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/70 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center" onclick="closeModalOnBackdrop(event)">
+        <div class="bg-white rounded-3xl max-w-3xl w-full shadow-2xl border border-slate-200 transform transition-all my-auto" onclick="event.stopPropagation()">
+            <!-- כותרת המודאל -->
+            <div class="bg-gradient-to-l from-slate-900 via-blue-950 to-slate-900 text-white px-5 sm:px-6 py-4 sm:py-5 rounded-t-3xl flex items-start justify-between gap-4">
+                <div>
+                    <div id="modalBadges" class="flex flex-wrap items-center gap-2 mb-2"></div>
+                    <h2 id="modalName" class="font-heading text-xl sm:text-3xl font-extrabold text-white"></h2>
+                    <p id="modalRole" class="text-blue-200 font-semibold text-sm sm:text-base mt-1"></p>
+                </div>
+                <button onclick="closeProfileModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition cursor-pointer shrink-0" title="סגור">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <!-- גוף המודאל עם 3 הסעיפים המלאים + בקרת סטטוס פרלמנטרי -->
+            <div class="p-5 sm:p-8 space-y-4 sm:space-y-5 max-h-[70vh] overflow-y-auto">
+                <!-- סרגל סטטוס פרלמנטרי אינטראקטיבי בתוך המודאל (מוצג לשרים בממשלה) -->
+                <div id="modalParliamentaryBox" class="hidden bg-emerald-50/70 rounded-2xl p-4 sm:p-5 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="text-xs font-extrabold text-emerald-900 uppercase tracking-wide">מעמד פרלמנטרי בכנסת ה-26</div>
+                        <p id="modalParliamentaryStatusText" class="text-sm sm:text-base font-bold text-slate-900 mt-1"></p>
+                        <p id="modalParliamentarySubtext" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+                    </div>
+                    <button id="modalNorwegianToggleBtn" onclick="toggleNorwegianFromModal()" class="px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm transition shadow-sm cursor-pointer shrink-0">
+                    </button>
+                </div>
+
+                <div class="bg-blue-50/50 rounded-2xl p-4 sm:p-5 border border-blue-100">
+                    <h3 class="font-heading text-xs sm:text-sm font-extrabold text-blue-900 uppercase tracking-wide mb-2 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                        רקע תעסוקתי ואישי (קדם לפוליטיקה)
+                    </h3>
+                    <p id="modalOccupational" class="rich-text text-slate-800"></p>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80">
+                    <h3 class="font-heading text-xs sm:text-sm font-extrabold text-slate-800 uppercase tracking-wide mb-2 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                        רקע מפלגתי ופוליטי
+                    </h3>
+                    <p id="modalPolitical" class="rich-text text-slate-800"></p>
+                </div>
+
+                <div class="bg-purple-50/50 rounded-2xl p-4 sm:p-5 border border-purple-100">
+                    <h3 class="font-heading text-xs sm:text-sm font-extrabold text-purple-900 uppercase tracking-wide mb-2 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
+                        זיהוי פוליטי ומעמד בכנסת
+                    </h3>
+                    <p id="modalIdeology" class="rich-text text-slate-800 font-medium"></p>
+                </div>
+            </div>
+            <!-- תחתית המודאל עם ניווט בין נבחרים -->
+            <div class="bg-slate-50 px-5 sm:px-6 py-3.5 rounded-b-3xl border-t border-slate-200 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <button id="modalPrevBtn" onclick="navigateModal(-1)" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-1">
+                        <span>→</span> הקודם
+                    </button>
+                    <button id="modalNextBtn" onclick="navigateModal(1)" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-1">
+                        הבא <span>←</span>
+                    </button>
+                </div>
+                <button onclick="closeProfileModal()" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+                    סגור
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <main id="mainContentAnchor" class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-6">
+
+        <!-- ===================================================================== -->
+        <!-- אזור 1 + 2: תצוגת רשימות אינטראקטיביות (ממשלה / אופוזיציה ומפלגות ערביות) -->
+        <!-- ===================================================================== -->
+        <div id="interactiveDirectoryView" class="space-y-6">
+
+            <!-- כרטיסי נתונים וסיכום דינמיים -->
+            <section id="summaryCardsSection" aria-label="נתונים מרכזיים" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- מאוכלס דינמית על ידי JS -->
+            </section>
+
+            <!-- סרגל חיפוש וסינון -->
+            <section aria-label="חיפוש וסינון" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-4">
+                <div class="flex flex-col lg:flex-row gap-3 sm:gap-4 justify-between items-stretch lg:items-center">
+                    <!-- שדה חיפוש חופשי -->
+                    <div class="relative flex-1">
+                        <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </div>
+                        <input type="text" id="searchInput" placeholder="חיפוש חופשי: שם, תפקיד, מפלגה, רקע צבאי, משפטי, כלכלי..." 
+                               class="w-full pr-11 pl-10 py-2.5 sm:py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition">
+                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer" title="נקה חיפוש">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+                    </div>
+
+                    <!-- מתג החלפת תצוגה (טבלה / כרטיסיות) -->
+                    <div class="flex items-center justify-between sm:justify-end gap-2 sm:gap-3">
+                        <span class="text-xs sm:text-sm text-slate-600 font-semibold">תצוגה:</span>
+                        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+                            <button id="viewCardsBtn" onclick="setViewMode('cards')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-blue-800 shadow-sm transition cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                                כרטיסיות
+                            </button>
+                            <button id="viewTableBtn" onclick="setViewMode('table')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                טבלה מפורטת
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- כפתורי סינון לפי מפלגה וזיהוי פוליטי -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-2">סינון לפי מפלגה / סיעה:</label>
+                        <div id="partyFilters" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-2">סינון לפי זיהוי פוליטי:</label>
+                        <div id="ideologyFilters" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                </div>
+
+                <!-- סינון לפי סטטוס בכנסת (מוצג בלשונית הממשלה בלבד) -->
+                <div id="knessetStatusFilterRow" class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-slate-600 ml-1">סטטוס פרלמנטרי בכנסת:</span>
+                        <div id="knessetStatusFilters" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                    <button onclick="switchMainTab('rules', true)" class="text-xs font-bold text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                        למנוע חוקי המשחק וסימולטור הכנסת ←
+                    </button>
+                </div>
+
+                <!-- שורת סטטוס ואיפוס -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 text-xs sm:text-sm text-slate-600 border-t border-slate-100">
+                    <div class="flex items-center gap-3">
+                        <span>מציג <strong id="visibleCount" class="text-slate-900">23</strong> מתוך <strong id="totalCount" class="text-slate-900">23</strong> <span id="entityTypeLabel">שרים</span></span>
+                        <span class="hidden sm:inline text-slate-300">|</span>
+                        <span class="text-slate-500 text-xs">לחץ על כל כרטיסייה או שורה לפתיחת פרופיל מלא</span>
+                    </div>
+                    <button id="resetFiltersBtn" onclick="resetAllFilters()" class="hidden px-3 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 font-bold transition cursor-pointer">
+                        אפס מסננים ✕
+                    </button>
+                </div>
+            </section>
+
+            <!-- אזור תצוגת הנתונים -->
+            <section aria-label="רשימת הנבחרים">
+                <!-- תצוגת טבלה מפורטת ומרווחת -->
+                <div id="tableContainer" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200/90">
+                    <div class="overflow-x-auto rounded-2xl">
+                        <table class="w-full text-right border-collapse">
+                            <thead>
+                                <tr class="bg-slate-900 text-white text-sm font-heading font-bold">
+                                    <th class="py-4 px-5 w-[21%] min-w-[220px] border-l border-slate-700/70">שם ותפקיד בכנסת / בממשלה</th>
+                                    <th class="py-4 px-5 w-[33%] min-w-[320px] border-l border-slate-700/70">רקע תעסוקתי ואישי (קדם לפוליטיקה)</th>
+                                    <th class="py-4 px-5 w-[26%] min-w-[260px] border-l border-slate-700/70">רקע מפלגתי ופוליטי</th>
+                                    <th class="py-4 px-5 w-[20%] min-w-[210px]">מפלגה וזיהוי פוליטי</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ministersTableBody" class="divide-y divide-slate-200"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- תצוגת כרטיסיות מורחבות (ברירת מחדל בנייד לקריאות מיטבית) -->
+                <div id="cardsContainer" class="grid grid-cols-1 xl:grid-cols-2 gap-5 sm:gap-6"></div>
+
+                <!-- מצב ריק -->
+                <div id="emptyState" class="hidden bg-white rounded-2xl p-10 text-center border border-slate-200 shadow-sm">
+                    <h3 class="text-lg font-bold text-slate-800">לא נמצאו תוצאות התואמות לחיפוש</h3>
+                    <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">נסה לשנות את מילות החיפוש או לנקות את המסננים שנבחרו כדי לצפות בכל הנתונים.</p>
+                    <button onclick="resetAllFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold transition cursor-pointer">
+                        הצג את כל הרשימה
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- אזור 3: תמונת מאקרו של הכנסת ה-26 (חלוקת 120 המנדטים לגושים)          -->
+        <!-- ===================================================================== -->
+        <div id="macroView" class="hidden space-y-6">
+            <section class="bg-white rounded-2xl p-5 sm:p-8 shadow-sm border border-slate-200/90 space-y-6">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-800 text-xs font-bold mb-2">הכנסת ה-26 • 120 חברי כנסת</span>
+                    <h2 class="font-heading text-xl sm:text-3xl font-extrabold text-slate-900">מאזן הכוחות המלא בכנסת ה-26 (דצמבר 2026)</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-1.5 max-w-3xl leading-relaxed">
+                        ממשלת ישראל ה-38 הושבעה ב-10 בדצמבר 2026 ברוב רגיל של 58 תומכים מול 50 מתנגדים (ו-12 נמנעים/נעדרים). להלן החלוקה המלאה של 120 חברי הכנסת לארבעת הגושים הפוליטיים:
+                    </p>
+                </div>
+
+                <!-- סרגל ויזואלי פרופורציונלי של 120 חברי הכנסת -->
+                <div class="space-y-2.5">
+                    <div class="flex flex-wrap justify-between text-xs sm:text-sm font-bold text-slate-700 gap-2">
+                        <span>קואליציה רשמית: 53 מנדטים</span>
+                        <span>רע״מ (תמיכה מבחוץ): 8</span>
+                        <span>המשותפת: 11</span>
+                        <span>מתנגדים עצמאיים: 3</span>
+                        <span>גוש נתניהו: 45 מנדטים</span>
+                    </div>
+                    <div class="w-full h-7 sm:h-8 rounded-xl overflow-hidden flex shadow-inner bg-slate-100 border border-slate-200">
+                        <div style="width: 44.17%" class="bg-blue-700 flex items-center justify-center text-white text-xs font-bold" title="הקואליציה הרשמית: 53 מנדטים">53</div>
+                        <div style="width: 6.67%" class="bg-emerald-600 flex items-center justify-center text-white text-xs font-bold" title="רע״מ (תמיכה מבחוץ): 8 מנדטים">8</div>
+                        <div style="width: 9.17%" class="bg-teal-500 flex items-center justify-center text-white text-xs font-bold" title="הרשימה המשותפת (נמנעה בהשבעה): 11 מנדטים">11</div>
+                        <div style="width: 2.5%" class="bg-purple-600 flex items-center justify-center text-white text-[10px] font-bold" title="מתנגדים עצמאיים: בנט (1) + פרוש ושטארק (2)">3</div>
+                        <div style="width: 37.5%" class="bg-orange-600 flex items-center justify-center text-white text-xs font-bold" title="גוש נתניהו באופוזיציה: 45 מנדטים">45</div>
+                    </div>
+                </div>
+
+                <!-- 4 כרטיסי הגושים המרכזיים -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+                    <div class="bg-blue-50/60 rounded-2xl p-5 sm:p-6 border border-blue-200/80 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-lg bg-blue-800 text-white text-xs font-bold">גוש 1 • הקואליציה הרשמית</span>
+                            <span class="font-heading text-2xl font-extrabold text-blue-950">53 מנדטים</span>
+                        </div>
+                        <h3 class="font-heading text-lg font-bold text-slate-900">הממשלה ה-38 בראשות גדי איזנקוט</h3>
+                        <ul class="space-y-2 text-sm text-slate-700 leading-relaxed">
+                            <li>• <strong>ישר! (21 מנדטים):</strong> 15 שנבחרו ברשימת איזנקוט + 6 פורשי מפלגתו של בנט שהתמזגו לסיעה.</li>
+                            <li>• <strong>הדמוקרטים (12 מנדטים):</strong> מפלגת השמאל הציוני (איחוד העבודה ומרצ) בראשות יאיר גולן.</li>
+                            <li>• <strong>ישראל ביתנו (10 מנדטים):</strong> מפלגת הימין החילוני בראשות אביגדור ליברמן.</li>
+                            <li>• <strong>יש עתיד (5 מנדטים):</strong> נבחרו ברשימת "ביחד" ושבו לפעול כסיעה עצמאית בראשות יאיר לפיד.</li>
+                            <li>• <strong>יהדות התורה – הפלג המצטרף (5 מנדטים):</strong> יצחק גולדקנופף, יעקב אשר ו-3 ח"כים נוספים מדגל התורה ואגודת ישראל.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-orange-50/60 rounded-2xl p-5 sm:p-6 border border-orange-200/80 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-lg bg-orange-700 text-white text-xs font-bold">גוש 2 • האופוזיציה הלוחמנית</span>
+                            <span class="font-heading text-2xl font-extrabold text-orange-950">45 מנדטים</span>
+                        </div>
+                        <h3 class="font-heading text-lg font-bold text-slate-900">גוש הימין-חרדים בראשות בנימין נתניהו</h3>
+                        <ul class="space-y-2 text-sm text-slate-700 leading-relaxed">
+                            <li>• <strong>הליכוד (26 מנדטים):</strong> הסיעה הגדולה ביותר בכנסת, בראשות יו"ר האופוזיציה בנימין נתניהו.</li>
+                            <li>• <strong>עוצמה יהודית (7 מנדטים):</strong> בראשות איתמר בן גביר.</li>
+                            <li>• <strong>ש״ס (6 מנדטים):</strong> בראשות אריה דרעי.</li>
+                            <li>• <strong>הציונות הדתית – זהות (6 מנדטים):</strong> בראשות בצלאל סמוטריץ' ומשה פייגלין.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-emerald-50/60 rounded-2xl p-5 sm:p-6 border border-emerald-200/80 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-lg bg-emerald-800 text-white text-xs font-bold">גוש 3 • המפלגות הערביות</span>
+                            <span class="font-heading text-2xl font-extrabold text-emerald-950">19 מנדטים</span>
+                        </div>
+                        <h3 class="font-heading text-lg font-bold text-slate-900">מחוץ לממשלה – בשני תפקידים שונים</h3>
+                        <ul class="space-y-2 text-sm text-slate-700 leading-relaxed">
+                            <li>• <strong>רע״מ (8 מנדטים):</strong> בראשות ד"ר מנסור עבאס ויואב סגלוביץ'. אינה חברה בממשלה, אך <strong>הצביעה בעד השבעתה</strong> (השלימה את הרוב ל-58) ומעניקה לה רשת ביטחון מבחוץ.</li>
+                            <li>• <strong>הרשימה המשותפת (11 מנדטים):</strong> חד"ש, תע"ל ובל"ד בראשות יוסף ג'בארין, אחמד טיבי ובכר עואודה. יושבת <strong>באופוזיציה</strong>, ואפשרה את הקמת הממשלה באמצעות הימנעות/היעדרות בהצבעת האמון.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-purple-50/60 rounded-2xl p-5 sm:p-6 border border-purple-200/80 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-lg bg-purple-800 text-white text-xs font-bold">גוש 4 • מתנגדים עצמאיים</span>
+                            <span class="font-heading text-2xl font-extrabold text-purple-950">3 מנדטים</span>
+                        </div>
+                        <h3 class="font-heading text-lg font-bold text-slate-900">ח״כים מחוץ לגוש נתניהו שהצביעו נגד</h3>
+                        <ul class="space-y-2 text-sm text-slate-700 leading-relaxed">
+                            <li>• <strong>מורדי אגודת ישראל (2 מנדטים):</strong> חברי הכנסת מאיר פרוש ואליקים שטארק מיהדות התורה, שסירבו להצטרף לקואליציה בשל המחלוקת על חוק הגיוס והצביעו נגד הקמת הממשלה.</li>
+                            <li>• <strong>סיעת היחיד של נפתלי בנט (מנדט 1):</strong> לאחר פירוק רשימת "ביחד", בנט נותר סיעת יחיד, הצביע נגד הקמת הממשלה והודיע שיבחן כל הצבעה לגופה.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- אזור 4: מנוע חוקי המשחק וסימולטור הכנסת (7 חוקים + 2 סימולטורים)      -->
+        <!-- ===================================================================== -->
+        <div id="rulesView" class="hidden space-y-8">
+            <!-- חלק א': מדריך 7 חוקי המשחק והמנגנונים המרכזיים בכנסת -->
+            <section class="bg-white rounded-2xl p-5 sm:p-8 shadow-sm border border-slate-200/90 space-y-6">
+                <div class="border-b border-slate-100 pb-5">
+                    <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold mb-2">החוקה הבלתי-כתובה של הכנסת • 7 מנגנוני מפתח</span>
+                    <h2 class="font-heading text-xl sm:text-3xl font-extrabold text-slate-900">מנוע חוקי המשחק הפוליטיים: איך עובדת המערכת הפרלמנטרית?</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-1.5 max-w-4xl leading-relaxed">
+                        החוק הנורווגי הוא רק בורג אחד בתוך ארגז כלים משפטי שלם שמאפשר לפוליטיקאים להרכיב ממשלות מיעוט, לפצל סיעות, לנייד סמכויות משרדיות ולשרוד הצבעות אי-אמון גם ללא רוב של 61 ח"כים:
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <!-- חוק 1 -->
+                    <article class="bg-blue-50/45 rounded-2xl p-5 sm:p-6 border border-blue-200/80 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-blue-900 text-white text-xs font-bold">סעיף 42ג לחוק יסוד: הכנסת</span>
+                                <span class="text-xs font-bold text-blue-800">1 מתוך 7</span>
+                            </div>
+                            <h3 class="font-heading text-lg sm:text-xl font-extrabold text-blue-950">1. החוק הנורווגי ומלכוד הרשימות המשותפות</h3>
+                            <p class="rich-text text-slate-800">
+                                <strong>החוק בפשטות:</strong> מאפשר לשר או לסגן שר להתפטר מחברותו בכנסת בלבד תוך שהוא ממשיך לכהן כשר בממשלה. הבא בתור ברשימת המפלגה המקורית מושבע לכנסת במקומו, וכך המפלגה מרוויחה עוד ח"כ פעיל. אם השר עוזב את הממשלה בעתיד – הוא חוזר אוטומטית לכנסת, והח"כ הנורווגי יוצא.
+                            </p>
+                        </div>
+                        <div class="bg-white/90 rounded-xl p-4 border border-blue-200/70 text-sm text-slate-700 leading-relaxed">
+                            <strong class="text-blue-950 block mb-1">איך זה פגש אותנו בכנסת ה-26 (דצמבר 2026):</strong>
+                            בשל הריצה המשותפת של לפיד ובנט ברשימת "ביחד" (12 מנדטים), התפטרות נורווגית של שר מ"יש עתיד" אינה מכניסה אוטומטית מועמד של לפיד, אלא את <strong>מקום 13 ברשימת "ביחד" המקורית</strong> – מה שעלול לחזק דווקא את חלקו של בנט או את פורשי "ביחד" שהתמזגו ל"ישר!".
+                        </div>
+                    </article>
+
+                    <!-- חוק 2 -->
+                    <article class="bg-purple-50/45 rounded-2xl p-5 sm:p-6 border border-purple-200/80 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-purple-900 text-white text-xs font-bold">סעיף 6א לחוק יסוד: הכנסת</span>
+                                <span class="text-xs font-bold text-purple-800">2 מתוך 7</span>
+                            </div>
+                            <h3 class="font-heading text-lg sm:text-xl font-extrabold text-purple-950">2. חוק הפורשים וכללי ההתפלגות החוקית</h3>
+                            <p class="rich-text text-slate-800">
+                                <strong>החוק בפשטות:</strong> ח"כ בודד שפורש מסיעתו ללא אישורה מוכרז כ"פורש" וסופג סנקציות קשות: איסור להתמנות לשר או לסגן שר, איסור להתמודד בבחירות הבאות במפלגה קיימת, ושלילת מימון מפלגות. אולם אם <strong>שליש לפחות מחברי הסיעה</strong> מתפלגים יחד באישור ועדת הכנסת – זו מוגדרת "התפלגות חוקית" נטולת סנקציות.
+                            </p>
+                        </div>
+                        <div class="bg-white/90 rounded-xl p-4 border border-purple-200/70 text-sm text-slate-700 leading-relaxed">
+                            <strong class="text-purple-950 block mb-1">איך זה פגש אותנו בכנסת ה-26 (דצמבר 2026):</strong>
+                            מאחר ש-6 מתוך 7 חברי הכנסת של בנט (מעל 85% מחלקו בסיעה) התפלגו יחד, המהלך הוכר כהתפלגות חוקית. הם לקחו איתם 6 יחידות מימון, התמזגו למפלגת "ישר!" של איזנקוט ומונו מיד לשרים (אבישר בן-חורין, טרנר וגינזבורג), בעוד בנט נותר לבדו כסיעת יחיד.
+                        </div>
+                    </article>
+
+                    <!-- חוק 3 -->
+                    <article class="bg-emerald-50/45 rounded-2xl p-5 sm:p-6 border border-emerald-200/80 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-900 text-white text-xs font-bold">סעיף 13(ד) לחוק יסוד: הממשלה</span>
+                                <span class="text-xs font-bold text-emerald-800">3 מתוך 7</span>
+                            </div>
+                            <h3 class="font-heading text-lg sm:text-xl font-extrabold text-emerald-950">3. הקמת ממשלת מיעוט ברוב רגיל (ללא 61 אצבעות)</h3>
+                            <p class="rich-text text-slate-800">
+                                <strong>החוק בפשטות:</strong> בניגוד לדעה הרווחת, חוק יסוד: הממשלה <strong>אינו דורש רוב מוחלט של 61 ח"כים</strong> כדי להביע אמון בממשלה חדשה. החוק קובע שדי ברוב רגיל של המשתתפים בהצבעה (כלומר, שיהיו יותר תומכים ממתנגדים במליאה).
+                            </p>
+                        </div>
+                        <div class="bg-white/90 rounded-xl p-4 border border-emerald-200/70 text-sm text-slate-700 leading-relaxed">
+                            <strong class="text-emerald-950 block mb-1">איך זה פגש אותנו בכנסת ה-26 (דצמבר 2026):</strong>
+                            לקואליציה הרשמית של איזנקוט היו 53 מנדטים בלבד. בזכות תמיכת 8 חברי רע"מ מבחוץ והימנעותם/היעדרותם של 11 חברי הרשימה המשותפת, הממשלה הושבעה כחוק ב-10 בדצמבר ברוב רגיל של <strong>58 תומכים מול 50 מתנגדים</strong>.
+                        </div>
+                    </article>
+
+                    <!-- חוק 4 -->
+                    <article class="bg-indigo-50/45 rounded-2xl p-5 sm:p-6 border border-indigo-200/80 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-indigo-900 text-white text-xs font-bold">סעיף 28 לחוק יסוד: הממשלה</span>
+                                <span class="text-xs font-bold text-indigo-800">4 מתוך 7</span>
+                            </div>
+                            <h3 class="font-heading text-lg sm:text-xl font-extrabold text-indigo-950">4. אי-אמון קונסטרוקטיבי (״שכפ״ץ ההישרדות״ של הממשלה)</h3>
+                            <p class="rich-text text-slate-800">
+                                <strong>החוק בפשטות:</strong> כדי להפיל ממשלה מכהנת בהצבעת אי-אמון בכנסת, לא מספיק שרוב של 61 ח"כים יצביעו נגדה. האופוזיציה חייבת להציג <strong>ממשלה חלופית מוכנה</strong> עם מועמד מוסכם לראשות הממשלה וקווי יסוד, ולהשיג עבורה רוב של 61 ח"כים בהצבעה אחת.
+                            </p>
+                        </div>
+                        <div class="bg-white/90 rounded-xl p-4 border border-indigo-200/70 text-sm text-slate-700 leading-relaxed">
+                            <strong class="text-indigo-950 block mb-1">איך זה פגש אותנו בכנסת ה-26 (דצמבר 2026):</strong>
+                            גם אם יהדות התורה תפרוש מהקואליציה בעוד כמה חודשים בשל משבר חוק הגיוס, גוש נתניהו (45) והרשימה המשותפת (11) אינם יכולים להסכים על ממשלה חלופית של 61 אצבעות – ולכן הממשלה חסינה מפני הפלה באי-אמון רגיל.
+                        </div>
+                    </article>
+
+                    <!-- חוק 5 -->
+                    <article class="bg-rose-50/45 rounded-2xl p-5 sm:p-6 border border-rose-200/80 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-rose-900 text-white text-xs font-bold">סעיף 36א לחוק יסוד: הכנסת</span>
+                                <span class="text-xs font-bold text-rose-800">5 מתוך 7</span>
+                            </div>
+                            <h3 class="font-heading text-lg sm:text-xl font-extrabold text-rose-950">5. מלכודת התקציב והתפזרות אוטומטית לבחירות</h3>
+                            <p class="rich-text text-slate-800">
+                                <strong>החוק בפשטות:</strong> חוק התקציב הוא המנגנון היחיד שמפיל ממשלה גם בלי אי-אמון קונסטרוקטיבי. אם הכנסת אינה מאשרת את חוק התקציב השנתי בשלוש קריאות עד למועד הקבוע בחוק (לרוב 31 במרץ), <strong>הכנסת מתפזרת אוטומטית</strong> בחצות וישראל הולכת לבחירות תוך 90 יום.
+                            </p>
+                        </div>
+                        <div class="bg-white/90 rounded-xl p-4 border border-rose-200/70 text-sm text-slate-700 leading-relaxed">
+                            <strong class="text-rose-950 block mb-1">איך זה פגש אותנו בכנסת ה-26 (דצמבר 2026):</strong>
+                            זהו מנוף הלחץ האמיתי של יהדות התורה (5 מנדטים) ושל רע"מ (8 מנדטים): כדי להעביר את תקציב 2027 עד מרץ 2027, איזנקוט חייב רוב רגיל של תומכים מול מתנגדים – כלומר למנוע מיהדות התורה ומרע"מ להצביע נגד יחד עם האופוזיציה (48).
+                        </div>
+                    </article>
+
+                    <!-- חוק 6 -->
+                    <article class="bg-amber-50/45 rounded-2xl p-5 sm:p-6 border border-amber-200/80 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-900 text-white text-xs font-bold">סעיפים 5 ו-31 לחוק יסוד: הממשלה</span>
+                                <span class="text-xs font-bold text-amber-800">6 מתוך 7</span>
+                            </div>
+                            <h3 class="font-heading text-lg sm:text-xl font-extrabold text-amber-950">6. הנדסת משרדים, סמכויות ושרים חיצוניים</h3>
+                            <p class="rich-text text-slate-800">
+                                <strong>החוק בפשטות:</strong> הממשלה רשאית (באישור הכנסת) לבטל משרדים, לאחד או לפצל סמכויות בין שרים, ולהחזיק תיקים פנויים בידי ראש הממשלה עד 3 חודשים. בנוסף, החוק מתיר למנות <strong>שרים חיצוניים</strong> שאינם חברי כנסת (למעט ראש הממשלה שחייב להיות ח"כ).
+                            </p>
+                        </div>
+                        <div class="bg-white/90 rounded-xl p-4 border border-amber-200/70 text-sm text-slate-700 leading-relaxed">
+                            <strong class="text-amber-950 block mb-1">איך זה פגש אותנו בכנסת ה-26 (דצמבר 2026):</strong>
+                            הממשלה סגרה 7 משרדים מיותרים, הכפיפה את המשרד לשיתוף פעולה אזורי למשרד החוץ של לפיד, מינתה את <strong>אלכס קושניר</strong> לשר העלייה והקליטה כשר חיצוני (וכך הותירה את כל 10 ח"כי ישראל ביתנו פנויים לכנסת), והשאירה זמנית את תיקי הפנים והדתות בידי איזנקוט.
+                        </div>
+                    </article>
+
+                    <!-- חוק 7 -->
+                    <article class="lg:col-span-2 bg-slate-100/70 rounded-2xl p-5 sm:p-6 border border-slate-300/80 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+                        <div class="space-y-2 max-w-3xl">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-white text-xs font-bold">סעיף 13(ב) לחוק יסוד: הממשלה</span>
+                                <span class="text-xs font-bold text-slate-600">7 מתוך 7</span>
+                            </div>
+                            <h3 class="font-heading text-lg sm:text-xl font-extrabold text-slate-900">7. שליטת יו״ר הכנסת בלוח הזמנים של ההשבעה</h3>
+                            <p class="rich-text text-slate-800">
+                                <strong>החוק בפשטות:</strong> מרגע שמועמד להרכבת ממשלה מודיע לנשיא "עלה בידי", יו"ר הכנסת הוא שמודיע על כך למליאה, ומאותו רגע נספרים <strong>7 ימים</strong> להשבעת הממשלה. החוק אינו קובע תוך כמה שעות יו"ר הכנסת חייב למסור את ההודעה למליאה – מה שהופך את זהותו למפתח אסטרטגי.
+                            </p>
+                        </div>
+                        <div class="bg-white rounded-xl p-4 border border-slate-200 text-sm text-slate-700 leading-relaxed lg:max-w-md shrink-0">
+                            <strong class="text-slate-950 block mb-1">איך זה פגש אותנו בכנסת ה-26 (דצמבר 2026):</strong>
+                            בחירתו המוקדמת של <strong>מתן כהנא</strong> ("ישר!") ליו"ר הכנסת הבטיחה סנכרון מלא עם איזנקוט, מנעה עיכובים מלאכותיים מצד גוש נתניהו ואפשרה להשביע את הממשלה בתוך ימים ספורים.
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- חלק ב': סימולטור משולב ("מה יקרה אם...") -->
+            <section class="bg-white rounded-2xl p-5 sm:p-8 shadow-sm border border-slate-200/90 space-y-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold mb-2">סימולטור משולב בזמן אמת • 2 מצבי בדיקה</span>
+                        <h2 class="font-heading text-xl sm:text-3xl font-extrabold text-slate-900">סימולטור הכנסת ה-26: ״מה יקרה אם...״</h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-1 max-w-3xl leading-relaxed">
+                            בחר בין בדיקת תרחישי יציבות קואליציונית (אי-אמון ותקציב מרץ 2027) לבין סימולטור החוק הנורווגי להזזת כיסאות בכנסת.
+                        </p>
+                    </div>
+                    <!-- מתג בחירה בין 2 חלקי הסימולטור -->
+                    <div class="inline-flex rounded-xl bg-slate-100 p-1.5 border border-slate-200 self-start lg:self-center">
+                        <button id="simSubTab-stability" onclick="switchSimulatorSubTab('stability')" class="px-3.5 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-heading font-bold bg-white text-blue-900 shadow-sm transition cursor-pointer">
+                            ⚖️ מבחן יציבות ותקציב
+                        </button>
+                        <button id="simSubTab-norwegian" onclick="switchSimulatorSubTab('norwegian')" class="px-3.5 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-heading font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                            🔄 סימולטור החוק הנורווגי
+                        </button>
+                    </div>
+                </div>
+
+                <!-- תת-סימולטור 1: סימולטור יציבות הקואליציה ומבחן 61 -->
+                <div id="stabilitySimulatorPanel" class="space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div class="text-xs sm:text-sm text-slate-700">
+                            <strong>הוראות הפעלה:</strong> שנה את עמדתן של הסיעות המתנדנדות כדי לבדוק כיצד כללי חוק יסוד: הממשלה וחוק התקציב משפיעים על הישרדות ממשלת איזנקוט.
+                        </div>
+                        <button onclick="resetStabilitySimulation()" class="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold transition cursor-pointer shrink-0">
+                            אפס למצב ההשבעה (10.12.2026) ↺
+                        </button>
+                    </div>
+
+                    <!-- תרחישים מוכנים בלחיצה אחת -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-slate-600 ml-1">תרחישים מהירים לבדיקה:</span>
+                        <button onclick="applyStabilityPreset('inauguration')" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 text-xs font-bold transition cursor-pointer">
+                            1. יום ההשבעה (58 בעד, 50 נגד)
+                        </button>
+                        <button onclick="applyStabilityPreset('harediCrisis')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200 text-xs font-bold transition cursor-pointer">
+                            2. משבר חוק הגיוס: יהדות התורה פורשת
+                        </button>
+                        <button onclick="applyStabilityPreset('raamOpposes')" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition cursor-pointer">
+                            3. רע״מ עוברת להתנגדות בתקציב
+                        </button>
+                        <button onclick="applyStabilityPreset('bennettJoins')" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-bold transition cursor-pointer">
+                            4. הרחבה: בנט ופרוש מצטרפים לקואליציה
+                        </button>
+                    </div>
+
+                    <div id="stabilityControlsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                    <div id="stabilityVerdictBox" class="space-y-5 pt-2"></div>
+                </div>
+
+                <!-- תת-סימולטור 2: סימולטור החוק הנורווגי ועריכת כיסאות -->
+                <div id="norwegianSimulatorPanel" class="hidden space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div class="text-xs sm:text-sm text-slate-700">
+                            <strong>הוראות הפעלה:</strong> הפעל או בטל "התפטרות נורווגית" עבור כל שר כדי לראות מי מפנה את כיסאו בכנסת (ונשאר שר), מי נכנס במקומו, ואיך התגיות מתעדכנות בטבלת הממשלה.
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="resetNorwegianSimulation()" class="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold transition cursor-pointer">
+                                איפוס למצב הבסיס ↺
+                            </button>
+                            <button onclick="switchMainTab('gov', true)" class="px-3.5 py-2 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold transition cursor-pointer">
+                                צפה ברשימת השרים ←
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="simulatorStatsBar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+                    <div id="norwegianEntrantsBox" class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-heading text-base sm:text-lg font-extrabold text-emerald-300 flex items-center gap-2">
+                                <span>📋</span>
+                                רשימת "הח״כים הנורווגיים" שנכנסו לכנסת בסימולציה הנוכחית
+                            </h3>
+                            <span id="norwegianEntrantsCountBadge" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-xs font-bold">0 ח״כים נורווגיים</span>
+                        </div>
+                        <div id="norwegianEntrantsList" class="text-sm text-slate-300"></div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <h3 class="font-heading text-lg font-extrabold text-slate-900">בחר שר/ה להפעלת התפטרות נורווגית או החזרה לכנסת:</h3>
+                            <div class="flex flex-wrap gap-1.5" id="simulatorPartyFilter"></div>
+                        </div>
+
+                        <div id="simulatorMinistersGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- כותרת תחתונה -->
+    <footer class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-6 border-t border-slate-200 text-center sm:text-right flex flex-col sm:flex-row justify-between items-center gap-3 text-xs sm:text-sm text-slate-500">
+        <p>ממשלת ישראל ה-38 והכנסת ה-26 (דצמבר 2026) • המידע מבוסס על פרסומי הכנסת וכלי התקשורת בישראל.</p>
+        <p>ניתן לעבור בין הממשלה, האופוזיציה, תמונת המאקרו ומנוע חוקי המשחק בסרגל הניווט העליון.</p>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // מאגר 1: כל 23 שרי ממשלת ישראל ה-38 (ללא שום קיצור או תמצות + נתוני סטטוס בכנסת)
+        // =========================================================================
+        const ministersData = [
+            // --- מפלגת "ישר!" (12 שרים, כולל פורשי "ביחד" שהתמזגו עמה) ---
+            {
+                id: 1,
+                name: "גדי איזנקוט",
+                role: "ראש הממשלה, שר הפנים ושר הדתות (זמנית)",
+                party: "ישר!",
+                partyNote: "21 מנדטים לסיעה",
+                knessetStatus: "mk",
+                nextInLine: "לא רלוונטי (ראש הממשלה אינו רשאי להתפטר מהכנסת במסגרת החוק הנורווגי)",
+                canNorwegian: false,
+                ideologyShort: "מרכז",
+                ideologyExplanation: "מרכז (מזוהה עם קו ביטחוני-ממלכתי פרגמטי).",
+                occupationalBg: "שירת בצה\"ל במשך 40 שנה. צמח בחטיבת גולני (פיקד על החטיבה), שימש כמזכיר הצבאי של ראש הממשלה, מפקד אוגדת איו\"ש, מפקד פיקוד הצפון, סגן הרמטכ\"ל, ולבסוף כיהן כרמטכ\"ל ה-21 של צה\"ל (2015–2019). לאחר שחרורו עסק במחקר ובייעוץ אסטרטגי.",
+                politicalBg: "נכנס לפוליטיקה ב-2022 כחבר כנסת ושר וחבר קבינט המלחמה מטעם \"המחנה הממלכתי\" (בראשות בני גנץ). ב-2025 פרש מהמפלגה והקים את מפלגת \"ישר!\"."
+            },
+            {
+                id: 2,
+                name: "יורם כהן",
+                role: "סגן ראש הממשלה ושר במשרד ראש הממשלה",
+                party: "ישר!",
+                partyNote: "",
+                knessetStatus: "mk",
+                nextInLine: "מקום 16 ברשימת \"ישר!\" המקורית",
+                canNorwegian: true,
+                ideologyShort: "מרכז-ימין",
+                ideologyExplanation: "מרכז-ימין (מגיע מרקע דתי-לאומי וביטחוני, ומשתלב בקו המרכז הממלכתי של \"ישר!\").",
+                occupationalBg: "איש מערכת הביטחון לאורך כל חייו הבוגרים. שירת בשב\"כ במשך כ-34 שנים, החל מתפקידי שטח ורכז נפה, דרך פיקוד על מרחב ירושלים ויהודה ושומרון, סגן ראש השב\"כ, ועד לכהונתו כראש השב\"כ ה-12 (2011–2016). לאחר פרישתו שימש כחוקר במכוני מחקר ביטחוניים וכיועץ.",
+                politicalBg: "הצטרף לפוליטיקה לראשונה לקראת בחירות 2026 כמספר 2 במפלגת \"ישר!\"."
+            },
+            {
+                id: 3,
+                name: "לירן אבישר בן-חורין",
+                role: "שרת האוצר",
+                party: "ישר!",
+                partyNote: "פורשת ביחד",
+                knessetStatus: "mk",
+                nextInLine: "מקום 13 ברשימת \"ביחד\" המקורית (עלול להכניס מועמד מרשימת בנט/לפיד המקורית בשל הריצה המשותפת!)",
+                canNorwegian: true,
+                ideologyShort: "מרכז",
+                ideologyExplanation: "מרכז (אשת ניהול ושירות ציבורי, נכנסה לפוליטיקה דרך רשימתו של בנט אך הצטרפה למרכז של איזנקוט).",
+                occupationalBg: "עורכת דין בהשכלתה ובעלת קריירה ארוכה בניהול ציבורי ועסקי. כיהנה כמנכ\"לית משרד התקשורת (2020–2023), ולפני כן שימשה כמנכ\"לית ארגון \"מסע\" (המביא צעירים יהודים מהתפוצות לישראל), כיועצת למנכ\"ל משרד ראש הממשלה, וכן בתפקידי ניהול בכירים במגזר הפרטי ובעולם ההייטק והיזמות.",
+                politicalBg: "נבחרה לכנסת ב-2026 ברשימת \"ביחד\" (בחלק של נפתלי בנט) ולאחר הבחירות התפצלה עם חבריה והתמזגה לסיעת \"ישר!\"."
+            },
+            {
+                id: 4,
+                name: "קרן טרנר (אייל)",
+                role: "שרת התחבורה והבטיחות בדרכים",
+                party: "ישר!",
+                partyNote: "פורשת ביחד",
+                knessetStatus: "mk",
+                nextInLine: "הבא בתור ברשימת \"ביחד\" המקורית (כפוף להסדר הרשימה המשותפת של בנט ולפיד)",
+                canNorwegian: true,
+                ideologyShort: "מרכז",
+                ideologyExplanation: "מרכז (בעלת רקע מקצועי-כלכלי בשירות המדינה).",
+                occupationalBg: "כלכלנית ובעלת תואר שני במנהל עסקים. צמחה באגף התקציבים במשרד האוצר בתחומי התשתיות והתחבורה, ובהמשך כיהנה כמנכ\"לית משרד התחבורה (2016–2020) ומנכ\"לית משרד האוצר (2020). לאחר פרישתה מהשירות הציבורי שימשה כדירקטורית וכמנהלת בכירה במגזר העסקי והפיננסי.",
+                politicalBg: "נכנסה לפוליטיקה ב-2026 ברשימת \"ביחד\" (מטעם חלקו של בנט) והתמזגה לאחר הבחירות ל\"ישר!\"."
+            },
+            {
+                id: 5,
+                name: "איתן גינזבורג",
+                role: "שר הבריאות",
+                party: "ישר!",
+                partyNote: "פורש ביחד",
+                knessetStatus: "mk",
+                nextInLine: "הבא בתור ברשימת \"ביחד\" המקורית (כפוף להסדר הרשימה המשותפת של בנט ולפיד)",
+                canNorwegian: true,
+                ideologyShort: "מרכז",
+                ideologyExplanation: "מרכז.",
+                occupationalBg: "עורך דין בהשכלתו ורס\"ן במילואים במשטרה הצבאית. החל את דרכו הציבורית בזירה המוניציפלית כחבר מועצת העיר רעננה, סגן ראש העיר, ובשנת 2018 כיהן כראש עיריית רעננה.",
+                politicalBg: "נכנס לפוליטיקה הארצית ב-2019 במסגרת \"חוסן לישראל\", \"כחול לבן\" ו\"המחנה הממלכתי\", וכיהן כשר התקשורת, יו\"ר ועדת הכנסת וסגן יו\"ר הכנסת. ב-2026 חבר לנפתלי בנט ברשימת \"ביחד\" ולאחר הבחירות התמזג ל\"ישר!\"."
+            },
+            {
+                id: 6,
+                name: "אורית פרקש-הכהן",
+                role: "שרת האנרגיה והתשתיות",
+                party: "ישר!",
+                partyNote: "",
+                knessetStatus: "mk",
+                nextInLine: "מקום 17 ברשימת \"ישר!\" המקורית",
+                canNorwegian: true,
+                ideologyShort: "מרכז",
+                ideologyExplanation: "מרכז.",
+                occupationalBg: "עורכת דין ורואת חשבון בהשכלתה. עבדה ברשות ההגבלים העסקיים ובפרקליטות, ולאחר מכן כיהנה כיועצת המשפטית של רשות החשמל וכיו\"ר רשות החשמל (2011–2016), תפקיד שבו הובילה רפורמות במשק האנרגיה והתמודדה עם מונופול הגז. בהמשך עבדה כשותפה במשרד עורכי דין גדול.",
+                politicalBg: "הצטרפה לפוליטיקה ב-2019 מטעם \"חוסן לישראל\" / \"כחול לבן\" ו\"המחנה הממלכתי\", וכיהנה כשרה לנושאים אסטרטגיים, שרת התיירות ושרת החדשנות, המדע והטכנולוגיה. ב-2025 הצטרפה ל\"ישר!\"."
+            },
+            {
+                id: 7,
+                name: "עדי אלטשולר",
+                role: "שרת החינוך",
+                party: "ישר!",
+                partyNote: "",
+                knessetStatus: "mk",
+                nextInLine: "מקום 18 ברשימת \"ישר!\" המקורית",
+                canNorwegian: true,
+                ideologyShort: "מרכז",
+                ideologyExplanation: "מרכז (מזוהה עם עשייה חברתית וחינוכית ממלכתית).",
+                occupationalBg: "יזמית חברתית ואשת חינוך. בגיל 16 הקימה את תנועת הנוער \"כנפיים של קרמבו\" לצעירים עם ובלי צרכים מיוחדים. בהמשך ייסדה את מיזם \"זיכרון בסלון\" להנצחת השואה, וכן הקימה את רשת בתי הספר המכילים \"אינקלו\" המשלבת תלמידים עם מוגבלויות בחינוך הרגיל.",
+                politicalBg: "הצטרפה לפוליטיקה לראשונה ב-2025 במסגרת מפלגת \"ישר!\"."
+            },
+            {
+                id: 8,
+                name: "שאול מרידור",
+                role: "שר הכלכלה והתעשייה",
+                party: "ישר!",
+                partyNote: "",
+                knessetStatus: "mk",
+                nextInLine: "מקום 19 ברשימת \"ישר!\" המקורית",
+                canNorwegian: true,
+                ideologyShort: "מרכז",
+                ideologyExplanation: "מרכז / ימין ממלכתי לשעבר (גדל במשפחה המזוהה עם הליכוד הממלכתי, ופועל כיום במפלגת המרכז של איזנקוט ומוביל קו כלכלי ליברלי).",
+                occupationalBg: "כלכלן. עבד במשך שנים ארוכות באגף התקציבים במשרד האוצר במגוון תפקידים, עד שמונה לממונה על התקציבים (ראש אגף התקציבים) בשנים 2017–2020. לאחר התפטרותו מהאוצר כיהן בתפקידי ניהול וייעוץ כלכלי במגזר הפרטי ובהייטק. בנו של שר המשפטים לשעבר דן מרידור.",
+                politicalBg: "הצטרף לפוליטיקה ב-2025 כאחד ממגבשי המצע הכלכלי של \"ישר!\"."
+            },
+            {
+                id: 9,
+                name: "תאיר איפרגן",
+                role: "שרת החדשנות, המדע והטכנולוגיה",
+                party: "ישר!",
+                partyNote: "",
+                knessetStatus: "mk",
+                nextInLine: "מקום 20 ברשימת \"ישר!\" המקורית",
+                canNorwegian: true,
+                ideologyShort: "מרכז",
+                ideologyExplanation: "מרכז.",
+                occupationalBg: "אשת ניהול וכלכלה בשירות הציבורי. עבדה באגף התקציבים במשרד האוצר, כיהנה כסמנכ\"לית לתכנון ואסטרטגיה וכמנכ\"לית משרד העבודה (בתקופת ממשלת בנט-לפיד), ולאחר מכן עסקה בניהול ובייעוץ ארגוני.",
+                politicalBg: "הצטרפה לפוליטיקה לראשונה ב-2025 במסגרת \"ישר!\"."
+            },
+            {
+                id: 10,
+                name: "אלעזר שטרן",
+                role: "שר החקלאות וביטחון המזון",
+                party: "ישר!",
+                partyNote: "",
+                knessetStatus: "mk",
+                nextInLine: "מקום 21 ברשימת \"ישר!\" המקורית",
+                canNorwegian: true,
+                ideologyShort: "מרכז",
+                ideologyExplanation: "מרכז (מזוהה עם הציונות הדתית הליברלית).",
+                occupationalBg: "איש צבא במשך כ-34 שנים. החל את שירותו בחטיבת הצנחנים, פיקד על בית הספר לקצינים (בה\"ד 1), כיהן כקצין חינוך ראשי וסיים את שירותו בדרגת אלוף כראש אגף כוח האדם (אכ\"א) בצה\"ל. לאחר שחרורו עמד בראש הקרן לרווחת נפגעי השואה בישראל.",
+                politicalBg: "החל את דרכו הפוליטי ב-2013 במפלגת \"התנועה\" של ציפי לבני, עבר ב-2015 ל\"יש עתיד\" וכיהן כשר המודיעין. לקראת בחירות 2026 חבר למפלגת \"ישר!\"."
+            },
+            {
+                id: 11,
+                name: "אושרת גני גונן",
+                role: "שרת המנהלות וההתיישבות",
+                party: "ישר!",
+                partyNote: "",
+                knessetStatus: "mk",
+                nextInLine: "מקום 22 ברשימת \"ישר!\" המקורית",
+                canNorwegian: true,
+                ideologyShort: "מרכז",
+                ideologyExplanation: "מרכז (מזוהה עם המרחב הכפרי וההתיישבות העובדת).",
+                occupationalBg: "בעלת תואר ראשון במדעי החברה ותואר שני במנהל ציבורי. לפני כניסתה לתפקידים נבחרים עבדה בתחום ניהול משאבי אנוש ופיתוח ארגוני במגזר הציבורי והעסקי, ובהמשך נבחרה וכיהנה כראשת המועצה האזורית דרום השרון (החל מ-2018).",
+                politicalBg: "הצטרפה לפוליטיקה הארצית ב-2025 במסגרת מפלגת \"ישר!\"."
+            },
+            {
+                id: 12,
+                name: "שירה שפירא",
+                role: "שרת המורשת, החוסן הלאומי והלכידות החברתית",
+                party: "ישר!",
+                partyNote: "",
+                knessetStatus: "mk",
+                nextInLine: "מקום 23 ברשימת \"ישר!\" המקורית",
+                canNorwegian: true,
+                ideologyShort: "מרכז",
+                ideologyExplanation: "מרכז.",
+                occupationalBg: "אשת חינוך, תרבות וניהול קהילתי בירושלים, שעבדה במשך שנים בתחומי החינוך הבלתי פורמלי והחברה האזרחית. היא אמו של סמ\"ר ענר שפירא ז\"ל, שנהרג ב-7 באוקטובר 2023 לאחר שהדף בידיו רימונים במיגונית ברעים והציל חיים של מבלים רבים; מאז הפכה לדמות ציבורית בולטת העוסקת בחוסן חברתי ובאחדות.",
+                politicalBg: "נכנסה לפוליטיקה לראשונה ב-2026 ברשימת \"ישר!\"."
+            },
+
+            // --- מפלגת "יש עתיד" (3 שרים, נבחרו במסגרת רשימת "ביחד") ---
+            {
+                id: 13,
+                name: "יאיר לפיד",
+                role: "שר החוץ",
+                party: "יש עתיד",
+                partyNote: "5 מנדטים לסיעה",
+                knessetStatus: "mk",
+                nextInLine: "מקום 13 ברשימת \"ביחד\" המקורית (בשל הריצה המשותפת, התפטרות של לפיד עלולה להכניס מועמד של בנט במקום איש יש עתיד!)",
+                canNorwegian: true,
+                ideologyShort: "מרכז",
+                ideologyExplanation: "מרכז.",
+                occupationalBg: "עיתונאי, סופר, מחזאי, פובליציסט ומגיש טלוויזיה. שימש במשך שנים כבעל טור מרכזי ב\"מעריב\" וב\"ידיעות אחרונות\", והגיש תוכניות אירוח ומהדורות חדשות מרכזיות (\"אולפן שישי\") בערוץ 2 עד לפרישתו מהתקשורת ב-2012.",
+                politicalBg: "הקים את מפלגת \"יש עתיד\" ב-2012 ועומד בראשה מאז. כיהן כשר האוצר, שר החוץ, ראש הממשלה ה-14 (2022) וראש האופוזיציה. בבחירות 2026 התמודד ברשימת \"ביחד\" המשותפת עם בנט ולאחר מכן התפצל חזרה לסיעה עצמאית."
+            },
+            {
+                id: 14,
+                name: "נעם תיבון",
+                role: "השר להגנת הסביבה",
+                party: "יש עתיד",
+                partyNote: "נבחר ברשימת ביחד",
+                knessetStatus: "mk",
+                nextInLine: "מקום 14 ברשימת \"ביחד\" המקורית (מועמד מהחלק של יש עתיד / ביחד)",
+                canNorwegian: true,
+                ideologyShort: "מרכז / מרכז-שמאל",
+                ideologyExplanation: "מרכז / מרכז-שמאל (מזוהה עם המחנה הליברלי).",
+                occupationalBg: "שירת בצה\"ל במשך כ-35 שנים. צמח בסיירת מטכ\"ל ובחטיבת הצנחנים, פיקד על חטיבת הנח\"ל, אוגדת איו\"ש והגיס הצפוני בדרגת אלוף. לאחר שחרורו עסק בניהול עסקי, בפעילות חברתית וביטחונית (תנועת \"מפקדים למען ביטחון ישראל\"), ובלט ב-7 באוקטובר 2023 כשנסע חמוש להילחם ולחלץ את משפחתו ותושבים נוספים בקיבוץ נחל עוז.",
+                politicalBg: "הצטרף למפלגת \"יש עתיד\" לקראת בחירות 2026."
+            },
+            {
+                id: 15,
+                name: "מירב בן ארי",
+                role: "שרת התיירות והשרה המקשרת בין הממשלה לכנסת",
+                party: "יש עתיד",
+                partyNote: "נבחרה ברשימת ביחד",
+                knessetStatus: "mk",
+                nextInLine: "מקום 15 ברשימת \"ביחד\" המקורית (מועמד מהחלק של יש עתיד / ביחד)",
+                canNorwegian: true,
+                ideologyShort: "מרכז",
+                ideologyExplanation: "מרכז.",
+                occupationalBg: "עורכת דין ובעלת תואר שני במנהל עסקים. לפני כניסתה לפוליטיקה הארצית ניהלה מרכזי נוער בסיכון בנתניה ובהרצליה, עסקה בפעילות חברתית-חינוכית למען צעירים, וכן כיהנה כחברת מועצת העיר תל אביב-יפו.",
+                politicalBg: "נכנסה לכנסת ב-2015 מטעם מפלגת \"כולנו\" בראשות משה כחלון (מרכז-ימין חברתי), וב-2021 הצטרפה למפלגת \"יש עתיד\", שבה שימשה כמרכזת האופוזיציה."
+            },
+
+            // --- מפלגת "הדמוקרטים" (4 שרים) ---
+            {
+                id: 16,
+                name: "יאיר גולן",
+                role: "סגן ראש הממשלה והשר לביטחון לאומי (ביטחון פנים)",
+                party: "הדמוקרטים",
+                partyNote: "12 מנדטים לסיעה",
+                knessetStatus: "mk",
+                nextInLine: "מקום 13 ברשימת \"הדמוקרטים\" (נציג מרצ/העבודה הבא בתור)",
+                canNorwegian: true,
+                ideologyShort: "שמאל",
+                ideologyExplanation: "שמאל (שמאל ציוני).",
+                occupationalBg: "שירת בצה\"ל במשך 38 שנים. צמח בחטיבת הצנחנים, פיקד על חטיבת הנח\"ל, אוגדת הגליל, פיקוד העורף ופיקוד הצפון, וסיים את שירותו בדרגת אלוף כסגן הרמטכ\"ל (2014–2017). ב-7 באוקטובר 2023 ירד מיוזמתו לעוטף עזה וחילץ מבלים ממסיבת הנובה.",
+                politicalBg: "נכנס לפוליטיקה ב-2019 במסגרת \"המחנה הדמוקרטי\" ו\"מרצ\", כיהן כסגן שר הכלכלה, וב-2024 נבחר לראשות מפלגת העבודה והוביל את איחודה עם מרצ להקמת \"הדמוקרטים\"."
+            },
+            {
+                id: 17,
+                name: "נעמה לזימי",
+                role: "שרת העבודה והרווחה",
+                party: "הדמוקרטים",
+                partyNote: "",
+                knessetStatus: "mk",
+                nextInLine: "מקום 14 ברשימת \"הדמוקרטים\"",
+                canNorwegian: true,
+                ideologyShort: "שמאל",
+                ideologyExplanation: "שמאל (שמאל חברתי-כלכלי ומדיני).",
+                occupationalBg: "פעילה חברתית וקהילתית מחיפה. לפני כניסתה לכנסת עסקה בהובלת מאבקים חברתיים וכלכליים (בהם מאבק הגז והדיור הציבורי), שימשה כיועצת פרלמנטרית ופעלה בארגוני חברה אזרחית ובאגודת הסטודנטים באוניברסיטת חיפה.",
+                politicalBg: "נבחרה לכנסת ב-2021 מטעם מפלגת \"העבודה\" והמשיכה למפלגת \"הדמוקרטים\", תוך שכיהנה כמרכזת האופוזיציה בוועדת הכספים."
+            },
+            {
+                id: 18,
+                name: "אפרת רייטן",
+                role: "שרת התקשורת",
+                party: "הדמוקרטים",
+                partyNote: "",
+                knessetStatus: "mk",
+                nextInLine: "מקום 15 ברשימת \"הדמוקרטים\"",
+                canNorwegian: true,
+                ideologyShort: "שמאל",
+                ideologyExplanation: "שמאל / מרכז-שמאל (מייצגת את הזרם הממלכתי במפלגת העבודה לשעבר).",
+                occupationalBg: "עורכת דין בהשכלתה, ולפני כן שחקנית ומגישת טלוויזיה מוכרת (בין היתר בערוץ הילדים וב\"קשת\"). לאחר לימודי משפטים התמחתה והתמקדה במשפט אזרחי-מסחרי ובדיני משפחה במשרד עורכי דין פרטי.",
+                politicalBg: "נבחרה לכנסת ב-2021 מטעם מפלגת \"העבודה\", כיהנה כיו\"ר ועדת העבודה והרווחה ויו\"ר סיעת העבודה, והמשיכה במסגרת \"הדמוקרטים\"."
+            },
+            {
+                id: 19,
+                name: "גלעד קריב",
+                role: "שר התרבות והספורט",
+                party: "הדמוקרטים",
+                partyNote: "",
+                knessetStatus: "mk",
+                nextInLine: "מקום 16 ברשימת \"הדמוקרטים\"",
+                canNorwegian: true,
+                ideologyShort: "שמאל",
+                ideologyExplanation: "שמאל (שמאל ליברלי ומאבקים בתחומי דת ומדינה).",
+                occupationalBg: "עורך דין ורב רפורמי. עבד במרכז לפלורליזם יהודי, ולאחר מכן כיהן במשך כ-12 שנים כמנכ\"ל התנועה הרפורמית בישראל (התנועה ליהדות מתקדמת), תפקיד שבו הוביל פעילות חינוכית, קהילתית ומשפטית בנושאי חופש דת ופלורליזם.",
+                politicalBg: "נבחר לכנסת ב-2021 מטעם מפלגת \"העבודה\", כיהן כיו\"ר ועדת החוקה, חוק ומשפט, והמשיך במסגרת \"הדמוקרטים\"."
+            },
+
+            // --- מפלגת "ישראל ביתנו" (3 שרים) ---
+            {
+                id: 20,
+                name: "אביגדור ליברמן",
+                role: "ממלא מקום ראש הממשלה ושר הביטחון",
+                party: "ישראל ביתנו",
+                partyNote: "10 מנדטים לסיעה",
+                knessetStatus: "mk",
+                nextInLine: "מקום 11 ברשימת \"ישראל ביתנו\"",
+                canNorwegian: true,
+                ideologyShort: "ימין",
+                ideologyExplanation: "ימין (ימין מדיני-ביטחוני חילוני).",
+                occupationalBg: "עלה לישראל ממולדובה (אז ברית המועצות) בגיל 20 ולמד יחסים בינלאומיים באוניברסיטה העברית. בצעירותו עבד כמאבטח במועדון סטודנטים, כסבל בנתב\"ג, ובהמשך פנה לפעילות ציבורית וניהולית – בין היתר כמזכיר סניף ירושלים של הסתדרות העובדים הלאומית וכמנכ\"ל תנועת הליכוד.",
+                politicalBg: "כיהן כמנכ\"ל משרד ראש הממשלה תחת נתניהו בשנות ה-90, וב-1999 הקים את מפלגת \"ישראל ביתנו\" ועומד בראשה מאז. כיהן כשר הביטחון, שר החוץ, שר האוצר ושר התחבורה."
+            },
+            {
+                id: 21,
+                name: "עודד פורר",
+                role: "שר המשפטים",
+                party: "ישראל ביתנו",
+                partyNote: "",
+                knessetStatus: "mk",
+                nextInLine: "מקום 12 ברשימת \"ישראל ביתנו\"",
+                canNorwegian: true,
+                ideologyShort: "ימין",
+                ideologyExplanation: "ימין (ימין חילוני).",
+                occupationalBg: "עורך דין ובעל תואר שני במנהל ציבורי. לפני כניסתו לכנסת הקים וניהל משרד ייעוץ אסטרטגי, שיווקי ופוליטי, וכן כיהן כמנכ\"ל משרד העלייה והקליטה (2013–2015).",
+                politicalBg: "חבר כנסת מטעם \"ישראל ביתנו\" מאז 2015, כיהן כיו\"ר ועדת הכספים וכשר החקלאות ופיתוח הפריפריה, הנגב והגליל בממשלת בנט-לפיד."
+            },
+            {
+                id: 22,
+                name: "אלכס קושניר",
+                role: "שר העלייה, הקליטה והתפוצות",
+                party: "ישראל ביתנו",
+                partyNote: "שר חיצוני",
+                knessetStatus: "external",
+                nextInLine: "שר חיצוני (אינו חבר כנסת מכהן, ולכן אינו תופס כיסא בכנסת ואינו נדרש לחוק הנורווגי)",
+                canNorwegian: false,
+                ideologyShort: "ימין",
+                ideologyExplanation: "ימין (ימין חילוני).",
+                occupationalBg: "כלכלן ורואה חשבון בהשכלתו. עלה מאוקראינה בילדותו, שירת כקצין בחטיבת גבעתי, ועבד בתפקידי ניהול וביקורת פנים במגזר העסקי והבנקאי. בהמשך שימש כשליח הסוכנות היהודית ונתיב במדינות ברית המועצות לשעבר וכמנכ\"ל משרד העלייה והקליטה.",
+                politicalBg: "כיהן כחבר כנסת ויו\"ר ועדת הכספים מטעם \"ישראל ביתנו\" (2019–2022), ובממשלה הנוכחית מונה כשר חיצוני שאינו ח\"כ מטעם המפלגה."
+            },
+
+            // --- מפלגת "יהדות התורה" (1 שר) ---
+            {
+                id: 23,
+                name: "יצחק גולדקנופף",
+                role: "שר הבינוי והשיכון",
+                party: "יהדות התורה",
+                partyNote: "5 מנדטים בקואליציה",
+                knessetStatus: "mk",
+                nextInLine: "מקום 8 ברשימת \"יהדות התורה\" (ממתין להכרעה פנים-מפלגתית בין אגודת ישראל לדגל התורה)",
+                canNorwegian: true,
+                ideologyShort: "מגזרי-חרדי",
+                ideologyExplanation: "מגזרי-חרדי (מזוהה מסורתית עם גוש הימין-דתיים בשיח הישראלי, אך פועל בראש ובראשונה לקידום אינטרסים מגזריים של הציבור החרדי).",
+                occupationalBg: "איש חינוך, איש עסקים ועסקן ציבורי חרדי מחסידות גור. במשך עשרות שנים ניהל והרחיב את רשת החינוך \"בית יעקב\" לגני ילדים ומעונות יום (רשת \"בית פתחיה\"), וכן כיהן כמנכ\"ל הוועדה למען קדושת השבת וכחבר מועצת עיריית ירושלים.",
+                politicalBg: "נכנס לפוליטיקה הארצית ב-2022 כיו\"ר סיעת \"אגודת ישראל\" ויו\"ר \"יהדות התורה\", וכיהן כשר הבינוי והשיכון בממשלת נתניהו הקודמת לפני שחבר כעת לקואליציית איזנקוט. (בנוסף, ח\"כ יעקב אשר מדגל התורה מיועד לכהן כסגן שר הפנים)."
+            }
+        ];
+
+        const initialKnessetStatuses = {};
+        ministersData.forEach(m => {
+            initialKnessetStatuses[m.id] = m.knessetStatus;
+        });
+
+        // =========================================================================
+        // מאגר 2: ראשי הסיעות ובעלי התפקידים באופוזיציה ובמפלגות הערביות (הכנסת ה-26)
+        // =========================================================================
+        const oppositionData = [
+            {
+                id: 101,
+                name: "בנימין נתניהו",
+                role: "יו״ר האופוזיציה ויו״ר מפלגת הליכוד (26 מנדטים)",
+                party: "הליכוד",
+                partyNote: "אופוזיציה לוחמנית • 26 מנדטים",
+                ideologyShort: "ימין",
+                ideologyExplanation: "ימין (מנהיג מחנה הימין-לאומי; מוביל את האופוזיציה הלוחמנית נגד ממשלת איזנקוט).",
+                occupationalBg: "שירת כקצין ולוחם בסיירת מטכ\"ל והשתתף במבצעים מיוחדים. בעל תואר ראשון באדריכלות ותואר שני במנהל עסקים מ-MIT. עבד כיועץ כלכלי בקבוצת BCG בארה\"ב, ניהל את מכון יונתן לחקר הטרור, וכיהן כציר מדיני בוושינגטון וכשגריר ישראל באו\"ם (1984–1988).",
+                politicalBg: "חבר כנסת מטעם הליכוד מאז 1988, יו\"ר תנועת הליכוד וראש ממשלת ישראל הוותיק ביותר בתולדות המדינה (כיהן בשנים 1996–1999, 2009–2021, 2022–2026). מכהן כעת כראש האופוזיציה."
+            },
+            {
+                id: 102,
+                name: "איתמר בן גביר",
+                role: "יו״ר מפלגת עוצמה יהודית (7 מנדטים)",
+                party: "עוצמה יהודית",
+                partyNote: "אופוזיציה לוחמנית • 7 מנדטים",
+                ideologyShort: "ימין",
+                ideologyExplanation: "ימין (ימין רדיקלי / לאומני; חלק מגוש נתניהו באופוזיציה).",
+                occupationalBg: "עורך דין במקצועו (הוסמך ב-2012), התמחה בייצוג משפטי של פעילי ימין ומתנחלים בבתי המשפט. בצעירותו היה פעיל מרכזי בתנועת \"כך\" ובנוער הגבעות.",
+                politicalBg: "התמודד במספר מערכות בחירות עד שנכנס לכנסת ב-2021 במסגרת רשימת הציונות הדתית, ובשנים 2022–2026 כיהן כשר לביטחון לאומי בממשלת נתניהו."
+            },
+            {
+                id: 103,
+                name: "אריה דרעי",
+                role: "יו״ר מפלגת ש״ס (6 מנדטים)",
+                party: "ש״ס",
+                partyNote: "אופוזיציה • 6 מנדטים",
+                ideologyShort: "מגזרי-חרדי",
+                ideologyExplanation: "מגזרי-חרדי / ימין (מנהיג הציבור החרדי-ספרדי; נותר נאמן לגוש נתניהו באופוזיציה).",
+                occupationalBg: "למד בישיבות פורת יוסף וחברון, הוסמך לרבנות, ועסק בהוראה ובניהול מוסדות חינוך ורווחה תורניים לפני כניסתו לשירות המדינה כמנכ\"ל משרד הפנים ב-1986.",
+                politicalBg: "ממקימי תנועת ש\"ס ומנהיגה לאורך רוב שנותיה. כיהן בעבר כשר הפנים, שר הכלכלה, שר הפריפריה, הנגב והגליל ושר הבריאות בממשלות שונות."
+            },
+            {
+                id: 104,
+                name: "בצלאל סמוטריץ׳",
+                role: "יו״ר רשימת הציונות הדתית – זהות (6 מנדטים)",
+                party: "הציונות הדתית – זהות",
+                partyNote: "אופוזיציה לוחמנית • 6 מנדטים",
+                ideologyShort: "ימין",
+                ideologyExplanation: "ימין (ימין דתי-לאומי; חלק מגוש נתניהו באופוזיציה).",
+                occupationalBg: "עורך דין בהשכלתו, ממייסדי תנועת \"רגבים\" העוסקת במעקב אחר בנייה וניהול קרקעות ביהודה ושומרון ובנגב. שירת בצה\"ל בחטיבת המבצעים במטכ\"ל.",
+                politicalBg: "נבחר לכנסת ב-2015 מטעם \"הבית היהודי\" (תקומה), כיהן כשר התחבורה (2019–2020) וכשר האוצר ושר במשרד הביטחון בממשלת נתניהו (2022–2026). ב-2026 רץ ברשימה משותפת עם \"זהות\"."
+            },
+            {
+                id: 105,
+                name: "משה פייגלין",
+                role: "יו״ר מפלגת זהות וחבר סיעת הציונות הדתית – זהות",
+                party: "הציונות הדתית – זהות",
+                partyNote: "אופוזיציה • נבחר ברשימה המשותפת",
+                ideologyShort: "ימין",
+                ideologyExplanation: "ימין (ימין ליברטריאני-לאומי).",
+                occupationalBg: "יזם ואיש הייטק בהכשרתו. שירת כקצין ביחידת הצנחנים, הקים וניהל חברת טכנולוגיה וציוד חילוץ, וייסד את תנועת המחאה \"זו ארצנו\" בתקופת הסכמי אוסלו.",
+                politicalBg: "עמד בראש חטיבת \"מנהיגות יהודית\" בליכוד וכיהן כח\"כ וסגן יו\"ר הכנסת מטעם הליכוד (2013–2015). הקים את מפלגת \"זהות\" וחזר לכנסת ב-2026 במסגרת הרשימה המשותפת עם סמוטריץ'."
+            },
+            {
+                id: 106,
+                name: "נפתלי בנט",
+                role: "יו״ר סיעת היחיד ״ביחד״ / ״בנט 2026״ (מנדט 1)",
+                party: "סיעת היחיד ביחד (בנט)",
+                partyNote: "מחוץ לקואליציה • 1 מנדט",
+                ideologyShort: "מרכז-ימין",
+                ideologyExplanation: "מרכז-ימין (ימין ממלכתי-ליברלי; הצביע נגד הקמת ממשלת איזנקוט ופועל כסיעת יחיד עצמאית).",
+                occupationalBg: "שירת כקצין ומפקד פלוגה בסיירת מטכ\"ל וביחידת מגלן, למד משפטים באוניברסיטה העברית, והקים ומכר שתי חברות הייטק מצליחות (Cyota ו-Soluto) באקזיטים של מאות מיליוני דולרים. בעבר כיהן כמנכ\"ל מועצת יש\"ע.",
+                politicalBg: "עמד בראש מפלגות \"הבית היהודי\" ו\"ימינה\", כיהן כשר הכלכלה, שר החינוך, שר הביטחון וראש הממשלה ה-13 של ישראל (2021–2022). ב-2026 התמודד ברשימה משותפת עם לפיד (12 מנדטים), אך נותר לבדו כסיעת יחיד לאחר ש-6 מחברי מפלגתו התמזגו ל\"ישר!\" ו-5 חזרו ל\"יש עתיד\"."
+            },
+            {
+                id: 107,
+                name: "מאיר פרוש",
+                role: "ח״כ מטעם אגודת ישראל (יהדות התורה – מתנגדי הממשלה)",
+                party: "מורדי אגודת ישראל",
+                partyNote: "הצביע נגד הממשלה • 2 ח״כים",
+                ideologyShort: "מגזרי-חרדי",
+                ideologyExplanation: "מגזרי-חרדי (שמרני-ימני; סירב להצטרף לממשלת איזנקוט והצביע נגדה).",
+                occupationalBg: "איש חינוך ועסקן ציבורי חרדי מירושלים, בנו של ח\"כ מנחם פרוש. כיהן כחבר מועצת עיריית ירושלים וכסגן ראש העיר לפני כניסתו לכנסת.",
+                politicalBg: "חבר כנסת ותיק מטעם אגודת ישראל ויהדות התורה מאז 1996, כיהן כסגן שר השיכון, סגן שר החינוך וכשר ירושלים ומסורת ישראל בממשלת נתניהו. בדצמבר 2026 פרש מהמו\"מ מול איזנקוט והצביע נגד השבעת הממשלה."
+            },
+            {
+                id: 108,
+                name: "אליקים שטארק",
+                role: "ח״כ מטעם אגודת ישראל (יהדות התורה – מתנגדי הממשלה)",
+                party: "מורדי אגודת ישראל",
+                partyNote: "הצביע נגד הממשלה",
+                ideologyShort: "מגזרי-חרדי",
+                ideologyExplanation: "מגזרי-חרדי (מזוהה עם הקו השמרני באגודת ישראל המתנגד לפשרות בחוק הגיוס).",
+                occupationalBg: "איש ציבור וניהול מוסדות תורה וחסד במגזר החרדי-חסידי, בעל רקע בעסקנות קהילתית ומוניציפלית.",
+                politicalBg: "נבחר לכנסת ה-26 מטעם סיעת אגודת ישראל ברשימת יהדות התורה. חבר למאיר פרוש בהתנגדות להסכמים הקואליציוניים עם איזנקוט והצביע נגד הקמת הממשלה."
+            },
+            {
+                id: 109,
+                name: "פרופ׳ יוסף ג׳בארין",
+                role: "יו״ר הרשימה המשותפת ויו״ר חד״ש (11 מנדטים לרשימה)",
+                party: "הרשימה המשותפת",
+                partyNote: "אופוזיציה משמאל (נמנעה בהשבעה) • 11 מנדטים",
+                ideologyShort: "שמאל / מפלגה ערבית",
+                ideologyExplanation: "שמאל / מפלגה ערבית (שמאל סוציאליסטי וזכויות מיעוטים; אפשרה את השבעת הממשלה בהימנעות אך יושבת באופוזיציה).",
+                occupationalBg: "משפטן ומומחה לזכויות אדם ומיעוטים מאום אל-פחם, בעל תואר דוקטור למשפטים מאוניברסיטת ג'ורג'טאון בארה\"ב ופרופסור למשפטים באוניברסיטת תל-חי. בעבר ניהל את מרכז \"דיראסאת\" למשפט ומדיניות בנצרת.",
+                politicalBg: "כיהן כחבר כנסת מטעם חד\"ש והרשימה המשותפת בשנים 2015–2021. במאי 2026 נבחר ליו\"ר חד\"ש במקום איימן עודה והוביל את הקמת הרשימה המשותפת מחדש לקראת בחירות 2026."
+            },
+            {
+                id: 110,
+                name: "ד״ר אחמד טיבי",
+                role: "יו״ר מפלגת תע״ל וחבר הנהגת הרשימה המשותפת",
+                party: "הרשימה המשותפת",
+                partyNote: "אופוזיציה משמאל • חלק מ-11 המנדטים",
+                ideologyShort: "שמאל / מפלגה ערבית",
+                ideologyExplanation: "שמאל / מפלגה ערבית (לאומי-אזרחי; יושב באופוזיציה ומקדם שוויון אזרחי וסיום הסכסוך).",
+                occupationalBg: "רופא במקצועו (בוגר הפקולטה לרפואה באוניברסיטה העברית בירושלים, התמחה בגינקולוגיה). בשנות ה-90 שימש כיועץ מדיני לנשיא הרשות הפלסטינית יאסר ערפאת.",
+                politicalBg: "מייסד ויו\"ר תנועת תע\"ל (התנועה הערבית להתחדשות), מכהן ברציפות כחבר כנסת מאז 1999 (בוותיקי חברי הכנסת) וכיהן כסגן יו\"ר הכנסת."
+            },
+            {
+                id: 111,
+                name: "בכר עואודה",
+                role: "יו״ר מפלגת בל״ד (במסגרת הרשימה המשותפת)",
+                party: "הרשימה המשותפת",
+                partyNote: "אופוזיציה • האגף הלאומי ברשימה",
+                ideologyShort: "שמאל / מפלגה ערבית",
+                ideologyExplanation: "מפלגה ערבית-לאומית (דוגלת ב\"מדינת כל אזרחיה\"; מתנגדת לכל שיתוף פעולה עם הממשלה).",
+                occupationalBg: "פעיל פוליטי, חברתי וציבורי בחברה הערבית, בעל רקע בפעילות סטודנטיאלית וקהילתית ובהובלת מוסדות המפלגה.",
+                politicalBg: "נבחר להנהגת מפלגת בל״ד (ברית לאומית דמוקרטית) והוביל את שילובה מחדש ברשימה המשותפת בבחירות 2026, תוך שמירה על קו אופוזיציוני עצמאי."
+            },
+            {
+                id: 112,
+                name: "ד״ר מנסור עבאס",
+                role: "יו״ר רע״מ (8 מנדטים – תמיכה מבחוץ / רשת ביטחון)",
+                party: "רע״מ",
+                partyNote: "תמיכה מבחוץ (הצביעה בעד הממשלה) • 8 מנדטים",
+                ideologyShort: "תמיכה מבחוץ / פרגמטי",
+                ideologyExplanation: "מגזרי-ערבי / פרגמטי (מחוץ לממשלה, אך הצביע בעד השבעתה ומעניק לה רשת ביטחון תמורת הישגים תקציביים לחברה הערבית).",
+                occupationalBg: "רופא שיניים בהשכלתו (בוגר האוניברסיטה העברית) ובעל תואר שני במדעי המדינה מאוניברסיטת חיפה, יליד מע'אר. כיהן כסגן יו\"ר הפלג הדרומי של התנועה האסלאמית.",
+                politicalBg: "נבחר לכנסת ב-2019 כיו\"ר רע״מ, וב-2021 הוביל מהלך היסטורי כשהפך את רע״מ למפלגה הערבית הראשונה שחברה בקואליציה (ממשלת בנט-לפיד). בבחירות 2026 זינקה מפלגתו ל-8 מנדטים."
+            },
+            {
+                id: 113,
+                name: "יואב סגלוביץ׳",
+                role: "ח״כ ומספר 2 ברשימת רע״מ (רשת ביטחון לממשלה)",
+                party: "רע״מ",
+                partyNote: "תמיכה מבחוץ • מספר 2 ברע״מ",
+                ideologyShort: "תמיכה מבחוץ / פרגמטי",
+                ideologyExplanation: "מרכז / שותפות יהודית-ערבית פרגמטית (הצביע בעד השבעת הממשלה יחד עם סיעתו).",
+                occupationalBg: "ניצב בדימוס במשטרת ישראל. שירת במשטרה במשך כ-30 שנה, הקים ופיקד על יחידת להב 433 (היחידה הארצית למלחמה בשחיתות ובפשע המאורגן) ועמד בראש אגף החקירות והמודיעין.",
+                politicalBg: "כיהן בעבר כח\"כ וסגן השר לביטחון הפנים מטעם מפלגת \"יש עתיד\" (שבה הוביל את התוכנית למאבק בפשיעה בחברה הערבית). לקראת בחירות 2026 חבר למנסור עבאס ושובץ במקום השני ברשימת רע״מ."
+            },
+            {
+                id: 114,
+                name: "יעקב אשר",
+                role: "ח״כ מטעם דגל התורה (יהדות התורה) – מיועד לסגן שר הפנים",
+                party: "יהדות התורה (בקואליציה)",
+                partyNote: "שותף קואליציוני • מיועד לסגן שר",
+                ideologyShort: "מגזרי-חרדי",
+                ideologyExplanation: "מגזרי-חרדי (מזוהה עם הפלג הליטאי בהנהגת הרב דב לנדו שחבר לקואליציית איזנקוט).",
+                occupationalBg: "איש ציבור וניהול מוניציפלי חרדי. כיהן כחבר מועצה, סגן ראש העיר וראש עיריית בני ברק (2008–2013) לפני שנבחר לכנסת.",
+                politicalBg: "חבר כנסת מטעם דגל התורה (יהדות התורה) מאז 2013, כיהן כיו\"ר ועדת הפנים והגנת הסביבה וכיו\"ר ועדת החוקה. בהסכם מול איזנקוט יועד לתפקיד סגן שר הפנים (טרם הושבע)."
+            }
+        ];
+
+        const partyStyles = {
+            "ישר!": "bg-blue-100 text-blue-900 border-blue-200",
+            "יש עתיד": "bg-cyan-100 text-cyan-900 border-cyan-200",
+            "הדמוקרטים": "bg-rose-100 text-rose-900 border-rose-200",
+            "ישראל ביתנו": "bg-amber-100 text-amber-900 border-amber-200",
+            "יהדות התורה": "bg-slate-200 text-slate-900 border-slate-300",
+            "יהדות התורה (בקואליציה)": "bg-slate-200 text-slate-900 border-slate-300",
+            "הליכוד": "bg-sky-100 text-sky-950 border-sky-300",
+            "עוצמה יהודית": "bg-orange-100 text-orange-950 border-orange-300",
+            "ש״ס": "bg-amber-100 text-amber-950 border-amber-300",
+            "הציונות הדתית – זהות": "bg-indigo-100 text-indigo-950 border-indigo-300",
+            "סיעת היחיד ביחד (בנט)": "bg-purple-100 text-purple-950 border-purple-300",
+            "מורדי אגודת ישראל": "bg-stone-200 text-stone-900 border-stone-300",
+            "הרשימה המשותפת": "bg-teal-100 text-teal-950 border-teal-300",
+            "רע״מ": "bg-emerald-100 text-emerald-950 border-emerald-300"
+        };
+
+        const ideologyStyles = {
+            "מרכז": "bg-purple-50 text-purple-900 border-purple-200",
+            "מרכז-ימין": "bg-indigo-50 text-indigo-900 border-indigo-200",
+            "מרכז / מרכז-שמאל": "bg-teal-50 text-teal-900 border-teal-200",
+            "ימין": "bg-orange-50 text-orange-900 border-orange-200",
+            "שמאל": "bg-red-50 text-red-900 border-red-200",
+            "שמאל / מפלגה ערבית": "bg-rose-50 text-rose-900 border-rose-200",
+            "תמיכה מבחוץ / פרגמטי": "bg-emerald-50 text-emerald-900 border-emerald-200",
+            "מגזרי-חרדי": "bg-stone-100 text-stone-900 border-stone-300"
+        };
+
+        // ברירת מחדל: כרטיסיות במסכים צרים (מתחת ל-768px) וטבלה מפורטת במסכים רחבים
+        const isMobileScreen = window.innerWidth < 768;
+
+        let state = {
+            mainTab: "gov",
+            searchQuery: "",
+            selectedParty: "הכל",
+            selectedIdeology: "הכל",
+            selectedKnessetStatus: "הכל",
+            simulatorSubTab: "stability",
+            simulatorParty: "הכל",
+            viewMode: isMobileScreen ? "cards" : "table",
+            activeModalItemId: null
+        };
+
+        // נתוני סימולטור יציבות הקואליציה ומבחן 61 (סה"כ 120 מנדטים)
+        const stabilityFactions = [
+            {
+                id: "coreCoalition",
+                name: "גוש הקואליציה החילוני-ליברלי (ישר!, הדמוקרטים, ישראל ביתנו, יש עתיד)",
+                seats: 48,
+                fixed: true,
+                stance: "for",
+                note: "בסיס הממשלה הקבוע (21 + 12 + 10 + 5 = 48 מנדטים)"
+            },
+            {
+                id: "utjCoalition",
+                name: "יהדות התורה – הפלג בקואליציה (גולדקנופף ואשר)",
+                seats: 5,
+                fixed: false,
+                stance: "for",
+                note: "מותנה בהעברת חוק הגיוס תוך 4 חודשים"
+            },
+            {
+                id: "raam",
+                name: "רע״מ (מנסור עבאס ויואב סגלוביץ׳)",
+                seats: 8,
+                fixed: false,
+                stance: "for",
+                note: "תמיכה מבחוץ / רשת ביטחון (הצביעה בעד בהשבעה)"
+            },
+            {
+                id: "jointList",
+                name: "הרשימה המשותפת (חד״ש, תע״ל ובל״ד)",
+                seats: 11,
+                fixed: false,
+                stance: "abstain",
+                note: "נמנעה/נעדרה בהשבעה; אופוזיציה משמאל"
+            },
+            {
+                id: "bennett",
+                name: "נפתלי בנט (סיעת היחיד ״ביחד״)",
+                seats: 1,
+                fixed: false,
+                stance: "against",
+                note: "הצביע נגד בהשבעה; בוחן הצבעות לגופן"
+            },
+            {
+                id: "agudatRebels",
+                name: "מורדי אגודת ישראל (מאיר פרוש ואליקים שטארק)",
+                seats: 2,
+                fixed: false,
+                stance: "against",
+                note: "הצביעו נגד בהשבעה; לא הצטרפו לממשלה"
+            },
+            {
+                id: "netanyahuBloc",
+                name: "גוש נתניהו באופוזיציה (הליכוד, עוצמה יהודית, ש״ס, הציונות הדתית-זהות)",
+                seats: 45,
+                fixed: true,
+                stance: "against",
+                note: "אופוזיציה לוחמנית קבועה להפלת הממשלה (45 מנדטים)"
+            }
+        ];
+
+        function init() {
+            const searchInput = document.getElementById("searchInput");
+            const clearBtn = document.getElementById("clearSearchBtn");
+
+            if (searchInput) {
+                searchInput.addEventListener("input", (e) => {
+                    state.searchQuery = e.target.value.trim();
+                    clearBtn.classList.toggle("hidden", state.searchQuery === "");
+                    renderContent();
+                });
+            }
+
+            document.addEventListener("keydown", (e) => {
+                if (state.activeModalItemId === null) return;
+                if (e.key === "Escape") closeProfileModal();
+                if (e.key === "ArrowLeft") navigateModal(1);
+                if (e.key === "ArrowRight") navigateModal(-1);
+            });
+
+            switchMainTab("gov", false);
+        }
+
+        function getKnessetStatusBadgeHTML(m) {
+            if (!m.knessetStatus) return "";
+            if (m.knessetStatus === "external") {
+                return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200">👤 שר חיצוני (לא ח״כ)</span>`;
+            }
+            if (m.knessetStatus === "norwegian") {
+                return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-950 border border-emerald-300">🔄 התפטר נורווגית (נשאר שר)</span>`;
+            }
+            return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">🏛️ ח״כ מכהן</span>`;
+        }
+
+        // החלפת לשונית ראשית + גלילה חלקה אוטומטית אל התוכן שנפתח
+        function switchMainTab(tabName, shouldScroll = true) {
+            state.mainTab = tabName;
+            state.selectedParty = "הכל";
+            state.selectedIdeology = "הכל";
+            state.selectedKnessetStatus = "הכל";
+            state.searchQuery = "";
+
+            const searchInput = document.getElementById("searchInput");
+            if (searchInput) searchInput.value = "";
+            const clearSearchBtn = document.getElementById("clearSearchBtn");
+            if (clearSearchBtn) clearSearchBtn.classList.add("hidden");
+
+            const tabs = ["gov", "opp", "macro", "rules"];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (!btn) return;
+                if (t === tabName) {
+                    btn.className = "px-3 sm:px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-white text-blue-950 shadow-md transition flex items-center justify-center lg:justify-start gap-1.5 cursor-pointer text-center";
+                } else {
+                    btn.className = "px-3 sm:px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-white/10 hover:bg-white/20 text-white border border-white/15 transition flex items-center justify-center lg:justify-start gap-1.5 cursor-pointer text-center";
+                }
+            });
+
+            const directoryView = document.getElementById("interactiveDirectoryView");
+            const macroView = document.getElementById("macroView");
+            const rulesView = document.getElementById("rulesView");
+            const copyBtn = document.getElementById("copyTableBtn");
+            const statusFilterRow = document.getElementById("knessetStatusFilterRow");
+
+            directoryView.classList.add("hidden");
+            macroView.classList.add("hidden");
+            rulesView.classList.add("hidden");
+
+            if (tabName === "macro") {
+                macroView.classList.remove("hidden");
+                copyBtn.classList.add("hidden");
+            } else if (tabName === "rules") {
+                rulesView.classList.remove("hidden");
+                copyBtn.classList.add("hidden");
+                switchSimulatorSubTab(state.simulatorSubTab);
+            } else {
+                directoryView.classList.remove("hidden");
+                copyBtn.classList.remove("hidden");
+                if (statusFilterRow) {
+                    statusFilterRow.classList.toggle("hidden", tabName !== "gov");
+                }
+
+                renderSummaryCards();
+                renderFilterButtons();
+                updateViewButtonsUI();
+                renderContent();
+            }
+
+            if (shouldScroll) {
+                const anchor = document.getElementById("mainContentAnchor");
+                if (anchor) {
+                    setTimeout(() => {
+                        anchor.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }, 40);
+                }
+            }
+        }
+
+        function getCurrentDataset() {
+            return state.mainTab === "gov" ? ministersData : oppositionData;
+        }
+
+        function renderSummaryCards() {
+            const container = document.getElementById("summaryCardsSection");
+            if (state.mainTab === "gov") {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">סה״כ שרים בממשלה</p>
+                            <p class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">23</p>
+                            <p class="text-xs text-slate-500 mt-1">5 סיעות בקואליציה (53 מנדטים)</p>
+                        </div>
+                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-xl font-bold">🏛️</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">ייצוג נשי (שיא)</p>
+                            <p class="font-heading text-2xl sm:text-3xl font-extrabold text-indigo-700 mt-1">10 <span class="text-sm font-medium text-slate-500">(43.5%)</span></p>
+                            <p class="text-xs text-slate-500 mt-1">כולל שרת האוצר הראשונה</p>
+                        </div>
+                        <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl font-bold">👩‍💼</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">התפלגות השרים לפי מפלגות</p>
+                        <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900">ישר!: 12 (כולל פורשי ביחד)</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-900">הדמוקרטים: 4</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-cyan-100 text-cyan-900">יש עתיד: 3</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900">ישראל ביתנו: 3</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-900">יהדות התורה: 1</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">זיהוי השרים על המפה הפוליטית</p>
+                        <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+                            <span class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-900">מרכז: 13</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-teal-100 text-teal-900">מרכז / מרכז-שמאל: 1</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-900">מרכז-ימין: 1</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-red-100 text-red-900">שמאל: 4</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-orange-100 text-orange-900">ימין: 3</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-900">מגזרי-חרדי: 1</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">סה״כ ח״כים מחוץ לממשלה</p>
+                            <p class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">67 <span class="text-sm font-normal text-slate-500">מנדטים</span></p>
+                            <p class="text-xs text-slate-500 mt-1">48 הצביעו נגד • 8 בעד • 11 נמנעו</p>
+                        </div>
+                        <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center text-xl font-bold">⚖️</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">גוש נתניהו באופוזיציה (45)</p>
+                        <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+                            <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-950">הליכוד: 26</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-orange-100 text-orange-950">עוצמה יהודית: 7</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-950">ש״ס: 6</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-950">הציונות הדתית-זהות: 6</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">המפלגות הערביות (19 מנדטים)</p>
+                        <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-950">רע״מ: 8 (תמיכה מבחוץ)</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-teal-100 text-teal-950">הרשימה המשותפת: 11 (אופוזיציה / הימנעות)</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">מתנגדים עצמאיים וממתינים</p>
+                        <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+                            <span class="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-900">מורדי אגודת ישראל: 2 (נגד)</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-950">סיעת היחיד בנט: 1 (נגד)</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">יעקב אשר (מיועד לסגן שר)</span>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderFilterButtons() {
+            const dataset = getCurrentDataset();
+            const uniqueParties = ["הכל", ...new Set(dataset.map(item => item.party))];
+            const uniqueIdeologies = ["הכל", ...new Set(dataset.map(item => item.ideologyShort))];
+
+            const partyContainer = document.getElementById("partyFilters");
+            partyContainer.innerHTML = uniqueParties.map(party => {
+                const isActive = state.selectedParty === party;
+                const count = party === "הכל" ? dataset.length : dataset.filter(m => m.party === party).length;
+                const activeClasses = isActive
+                    ? "bg-blue-800 text-white border-blue-800 shadow-sm"
+                    : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100";
+                return `
+                    <button onclick="selectParty('${party.replace(/'/g, "\\'")}')" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition cursor-pointer ${activeClasses}">
+                        ${party} <span class="opacity-75">(${count})</span>
+                    </button>
+                `;
+            }).join("");
+
+            const ideologyContainer = document.getElementById("ideologyFilters");
+            ideologyContainer.innerHTML = uniqueIdeologies.map(ideo => {
+                const isActive = state.selectedIdeology === ideo;
+                const count = ideo === "הכל" ? dataset.length : dataset.filter(m => m.ideologyShort === ideo).length;
+                const activeClasses = isActive
+                    ? "bg-slate-800 text-white border-slate-800 shadow-sm"
+                    : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100";
+                return `
+                    <button onclick="selectIdeology('${ideo.replace(/'/g, "\\'")}')" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition cursor-pointer ${activeClasses}">
+                        ${ideo} <span class="opacity-75">(${count})</span>
+                    </button>
+                `;
+            }).join("");
+
+            const statusContainer = document.getElementById("knessetStatusFilters");
+            if (statusContainer && state.mainTab === "gov") {
+                const statusOptions = [
+                    { key: "הכל", label: "הכל", count: ministersData.length },
+                    { key: "mk", label: "🏛️ ח״כ מכהן", count: ministersData.filter(m => m.knessetStatus === "mk").length },
+                    { key: "norwegian", label: "🔄 התפטר נורווגית", count: ministersData.filter(m => m.knessetStatus === "norwegian").length },
+                    { key: "external", label: "👤 שר חיצוני", count: ministersData.filter(m => m.knessetStatus === "external").length }
+                ];
+                statusContainer.innerHTML = statusOptions.map(opt => {
+                    const isActive = state.selectedKnessetStatus === opt.key;
+                    const cls = isActive
+                        ? "bg-emerald-800 text-white border-emerald-800 shadow-sm"
+                        : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100";
+                    return `
+                        <button onclick="selectKnessetStatus('${opt.key}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition cursor-pointer ${cls}">
+                            ${opt.label} (${opt.count})
+                        </button>
+                    `;
+                }).join("");
+            }
+        }
+
+        function selectParty(party) {
+            state.selectedParty = party;
+            renderFilterButtons();
+            renderContent();
+        }
+
+        function selectIdeology(ideo) {
+            state.selectedIdeology = ideo;
+            renderFilterButtons();
+            renderContent();
+        }
+
+        function selectKnessetStatus(statusKey) {
+            state.selectedKnessetStatus = statusKey;
+            renderFilterButtons();
+            renderContent();
+        }
+
+        function clearSearch() {
+            const searchInput = document.getElementById("searchInput");
+            searchInput.value = "";
+            state.searchQuery = "";
+            document.getElementById("clearSearchBtn").classList.add("hidden");
+            renderContent();
+        }
+
+        function resetAllFilters() {
+            state.selectedParty = "הכל";
+            state.selectedIdeology = "הכל";
+            state.selectedKnessetStatus = "הכל";
+            clearSearch();
+            renderFilterButtons();
+            renderContent();
+        }
+
+        function setViewMode(mode) {
+            state.viewMode = mode;
+            updateViewButtonsUI();
+            renderContent();
+        }
+
+        function updateViewButtonsUI() {
+            const tableBtn = document.getElementById("viewTableBtn");
+            const cardsBtn = document.getElementById("viewCardsBtn");
+
+            if (state.viewMode === "table") {
+                tableBtn.className = "inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-blue-800 shadow-sm transition cursor-pointer";
+                cardsBtn.className = "inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+            } else {
+                cardsBtn.className = "inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-blue-800 shadow-sm transition cursor-pointer";
+                tableBtn.className = "inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+            }
+        }
+
+        function getFilteredItems() {
+            const dataset = getCurrentDataset();
+            return dataset.filter(m => {
+                const matchesParty = state.selectedParty === "הכל" || m.party === state.selectedParty;
+                const matchesIdeology = state.selectedIdeology === "הכל" || m.ideologyShort === state.selectedIdeology;
+                const matchesStatus = state.mainTab !== "gov" || state.selectedKnessetStatus === "הכל" || m.knessetStatus === state.selectedKnessetStatus;
+                
+                if (!matchesParty || !matchesIdeology || !matchesStatus) return false;
+
+                if (state.searchQuery !== "") {
+                    const q = state.searchQuery.toLowerCase();
+                    const searchableText = `${m.name} ${m.role} ${m.party} ${m.partyNote} ${m.ideologyShort} ${m.ideologyExplanation} ${m.occupationalBg} ${m.politicalBg} ${m.nextInLine || ""}`.toLowerCase();
+                    return searchableText.includes(q);
+                }
+
+                return true;
+            });
+        }
+
+        function highlightText(text, query) {
+            if (!query) return text;
+            const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(`(${escapedQuery})`, 'gi');
+            return text.replace(regex, '<mark class="bg-yellow-200 text-slate-900 rounded px-0.5">$1</mark>');
+        }
+
+        function renderContent() {
+            const dataset = getCurrentDataset();
+            const filtered = getFilteredItems();
+            const q = state.searchQuery;
+
+            document.getElementById("visibleCount").textContent = filtered.length;
+            document.getElementById("totalCount").textContent = dataset.length;
+            document.getElementById("entityTypeLabel").textContent = state.mainTab === "gov" ? "שרים" : "דמויות מפתח וראשי סיעות";
+
+            const hasActiveFilters = state.selectedParty !== "הכל" || state.selectedIdeology !== "הכל" || state.selectedKnessetStatus !== "הכל" || q !== "";
+            document.getElementById("resetFiltersBtn").classList.toggle("hidden", !hasActiveFilters);
+
+            const tableContainer = document.getElementById("tableContainer");
+            const cardsContainer = document.getElementById("cardsContainer");
+            const emptyState = document.getElementById("emptyState");
+
+            if (filtered.length === 0) {
+                tableContainer.classList.add("hidden");
+                cardsContainer.classList.add("hidden");
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+
+            if (state.viewMode === "table") {
+                tableContainer.classList.remove("hidden");
+                cardsContainer.classList.add("hidden");
+
+                const tbody = document.getElementById("ministersTableBody");
+                tbody.innerHTML = filtered.map((m, idx) => {
+                    const pStyle = partyStyles[m.party] || "bg-slate-100 text-slate-800 border-slate-200";
+                    const iStyle = ideologyStyles[m.ideologyShort] || "bg-slate-100 text-slate-800 border-slate-200";
+                    const rowBg = idx % 2 === 0 ? "bg-white" : "bg-slate-50/50";
+                    const displayNum = idx + 1;
+
+                    return `
+                        <tr onclick="openProfileModal(${m.id})" class="${rowBg} hover:bg-blue-50/60 transition duration-150 align-top cursor-pointer group">
+                            <td class="py-5 px-5 border-l border-slate-200/70">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-200/80 text-slate-700 text-xs font-bold">${displayNum}</span>
+                                    <span class="text-xs text-blue-600 opacity-0 group-hover:opacity-100 font-semibold transition">כרטיס מלא ↖</span>
+                                </div>
+                                <div class="font-heading font-extrabold text-slate-900 text-lg leading-snug mt-1">
+                                    ${highlightText(m.name, q)}
+                                </div>
+                                <div class="text-blue-800 font-semibold text-sm sm:text-[15px] mt-1.5 leading-snug">
+                                    ${highlightText(m.role, q)}
+                                </div>
+                                ${state.mainTab === "gov" ? `<div class="mt-2.5">${getKnessetStatusBadgeHTML(m)}</div>` : ''}
+                            </td>
+
+                            <td class="py-5 px-5 border-l border-slate-200/70">
+                                <div class="text-xs font-bold text-blue-900/70 uppercase tracking-wider mb-1.5">רקע תעסוקתי ואישי</div>
+                                <p class="rich-text text-slate-800">
+                                    ${highlightText(m.occupationalBg, q)}
+                                </p>
+                            </td>
+
+                            <td class="py-5 px-5 border-l border-slate-200/70">
+                                <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">רקע מפלגתי ופוליטי</div>
+                                <p class="rich-text text-slate-700">
+                                    ${highlightText(m.politicalBg, q)}
+                                </p>
+                            </td>
+
+                            <td class="py-5 px-5">
+                                <div class="text-xs font-bold text-purple-900/70 uppercase tracking-wider mb-2">מפלגה וזיהוי פוליטי</div>
+                                <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
+                                    <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold border ${pStyle}">
+                                        ${highlightText(m.party, q)}
+                                    </span>
+                                    <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-extrabold border ${iStyle}">
+                                        ${highlightText(m.ideologyShort, q)}
+                                    </span>
+                                </div>
+                                ${m.partyNote ? `<div class="mb-2"><span class="inline-block px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold">${highlightText(m.partyNote, q)}</span></div>` : ''}
+                                <p class="rich-text text-slate-800 font-medium">
+                                    ${highlightText(m.ideologyExplanation, q)}
+                                </p>
+                            </td>
+                        </tr>
+                    `;
+                }).join("");
+            } else {
+                tableContainer.classList.add("hidden");
+                cardsContainer.classList.remove("hidden");
+
+                cardsContainer.innerHTML = filtered.map((m, idx) => {
+                    const pStyle = partyStyles[m.party] || "bg-slate-100 text-slate-800 border-slate-200";
+                    const iStyle = ideologyStyles[m.ideologyShort] || "bg-slate-100 text-slate-800 border-slate-200";
+                    const displayNum = idx + 1;
+
+                    return `
+                        <article onclick="openProfileModal(${m.id})" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200/90 hover:shadow-md hover:border-blue-300 transition flex flex-col justify-between cursor-pointer group">
+                            <div>
+                                <div class="flex items-start justify-between gap-3 pb-4 border-b border-slate-100">
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1.5">
+                                            <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-xs font-bold">#${displayNum}</span>
+                                            <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold border ${pStyle}">
+                                                ${highlightText(m.party, q)} ${m.partyNote ? `(${highlightText(m.partyNote, q)})` : ''}
+                                            </span>
+                                            <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold border ${iStyle}">
+                                                ${highlightText(m.ideologyShort, q)}
+                                            </span>
+                                            ${state.mainTab === "gov" ? getKnessetStatusBadgeHTML(m) : ''}
+                                        </div>
+                                        <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">${highlightText(m.name, q)}</h2>
+                                        <p class="text-sm sm:text-base font-semibold text-blue-800 mt-1">${highlightText(m.role, q)}</p>
+                                    </div>
+                                    <span class="text-xs text-blue-700 bg-blue-50 px-2.5 py-1.5 rounded-lg font-semibold group-hover:bg-blue-700 group-hover:text-white transition shrink-0">
+                                        הגדל ↖
+                                    </span>
+                                </div>
+
+                                <div class="space-y-4 mt-4 sm:mt-5">
+                                    <div class="bg-blue-50/40 p-4 rounded-xl border border-blue-100/80">
+                                        <h3 class="font-heading text-xs sm:text-sm font-extrabold text-blue-900 mb-1.5 flex items-center gap-2">
+                                            <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                                            רקע תעסוקתי ואישי (קדם לפוליטיקה)
+                                        </h3>
+                                        <p class="rich-text text-slate-800">${highlightText(m.occupationalBg, q)}</p>
+                                    </div>
+
+                                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/70">
+                                        <h3 class="font-heading text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5 flex items-center gap-2">
+                                            <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                                            רקע מפלגתי ופוליטי
+                                        </h3>
+                                        <p class="rich-text text-slate-700">${highlightText(m.politicalBg, q)}</p>
+                                    </div>
+
+                                    <div class="bg-purple-50/40 p-4 rounded-xl border border-purple-100/80">
+                                        <h3 class="font-heading text-xs sm:text-sm font-extrabold text-purple-900 mb-1.5 flex items-center gap-2">
+                                            <span class="w-2 h-2 rounded-full bg-purple-600"></span>
+                                            זיהוי פוליטי ומעמד בכנסת
+                                        </h3>
+                                        <p class="rich-text text-slate-800 font-medium">${highlightText(m.ideologyExplanation, q)}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join("");
+            }
+        }
+
+        function openProfileModal(itemId) {
+            const dataset = getCurrentDataset();
+            const item = dataset.find(m => m.id === itemId);
+            if (!item) return;
+
+            state.activeModalItemId = itemId;
+
+            const pStyle = partyStyles[item.party] || "bg-slate-100 text-slate-800 border-slate-200";
+            const iStyle = ideologyStyles[item.ideologyShort] || "bg-slate-100 text-slate-800 border-slate-200";
+
+            document.getElementById("modalBadges").innerHTML = `
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold border ${pStyle}">${item.party} ${item.partyNote ? `(${item.partyNote})` : ''}</span>
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold border ${iStyle}">${item.ideologyShort}</span>
+            `;
+
+            const parlBox = document.getElementById("modalParliamentaryBox");
+            if (state.mainTab === "gov" && item.knessetStatus) {
+                parlBox.classList.remove("hidden");
+                const statusTextEl = document.getElementById("modalParliamentaryStatusText");
+                const subtextEl = document.getElementById("modalParliamentarySubtext");
+                const toggleBtn = document.getElementById("modalNorwegianToggleBtn");
+
+                if (item.knessetStatus === "external") {
+                    parlBox.className = "bg-amber-50/80 rounded-2xl p-4 sm:p-5 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+                    statusTextEl.textContent = "שר חיצוני (אינו חבר כנסת מכהן)";
+                    subtextEl.textContent = item.nextInLine;
+                    toggleBtn.classList.add("hidden");
+                } else if (item.knessetStatus === "norwegian") {
+                    parlBox.className = "bg-emerald-50/90 rounded-2xl p-4 sm:p-5 border border-emerald-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+                    statusTextEl.textContent = "התפטר/ה במסגרת החוק הנורווגי (נשאר/ה שר/ה בממשלה)";
+                    subtextEl.textContent = `הבא/ה שנכנס/ה לכנסת במקומו/ה: ${item.nextInLine}`;
+                    toggleBtn.classList.remove("hidden");
+                    toggleBtn.className = "px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-slate-800 hover:bg-slate-900 text-white transition shadow-sm cursor-pointer shrink-0";
+                    toggleBtn.textContent = "החזר לכנסת (בטל נורווגי) ↺";
+                } else {
+                    parlBox.className = "bg-slate-100/90 rounded-2xl p-4 sm:p-5 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+                    statusTextEl.textContent = "ח״כ מכהן/ת בכנסת (במקביל לתפקיד השר/ה)";
+                    subtextEl.textContent = `אם יתפטר/תתפטר נורווגית: ${item.nextInLine}`;
+                    if (item.canNorwegian) {
+                        toggleBtn.classList.remove("hidden");
+                        toggleBtn.className = "px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-emerald-700 hover:bg-emerald-800 text-white transition shadow-sm cursor-pointer shrink-0";
+                        toggleBtn.textContent = "הפעל התפטרות נורווגית 🔄";
+                    } else {
+                        toggleBtn.classList.add("hidden");
+                    }
+                }
+            } else {
+                parlBox.classList.add("hidden");
+            }
+
+            document.getElementById("modalName").textContent = item.name;
+            document.getElementById("modalRole").textContent = item.role;
+            document.getElementById("modalOccupational").textContent = item.occupationalBg;
+            document.getElementById("modalPolitical").textContent = item.politicalBg;
+            document.getElementById("modalIdeology").textContent = item.ideologyExplanation;
+
+            const modal = document.getElementById("profileModal");
+            modal.classList.remove("hidden");
+        }
+
+        function toggleNorwegianFromModal() {
+            if (state.activeModalItemId === null) return;
+            toggleNorwegianStatus(state.activeModalItemId);
+            openProfileModal(state.activeModalItemId);
+        }
+
+        function toggleNorwegianStatus(ministerId) {
+            const minister = ministersData.find(m => m.id === ministerId);
+            if (!minister || !minister.canNorwegian) return;
+
+            if (minister.knessetStatus === "mk") {
+                minister.knessetStatus = "norwegian";
+                showToast(`${minister.name} התפטר/ה נורווגית מהכנסת (נשאר/ה בתפקיד השר/ה)`);
+            } else if (minister.knessetStatus === "norwegian") {
+                minister.knessetStatus = "mk";
+                showToast(`${minister.name} חזר/ה לכהן כח״כ בכנסת`);
+            }
+
+            if (state.mainTab === "gov") {
+                renderFilterButtons();
+                renderContent();
+            } else if (state.mainTab === "rules") {
+                renderNorwegianSimulator();
+            }
+        }
+
+        function resetNorwegianSimulation() {
+            ministersData.forEach(m => {
+                m.knessetStatus = initialKnessetStatuses[m.id];
+            });
+            renderNorwegianSimulator();
+            showToast("הסימולציה אופסה למצב הבסיס של יום השבעת הממשלה");
+        }
+
+        function switchSimulatorSubTab(subTab) {
+            state.simulatorSubTab = subTab;
+            const stabBtn = document.getElementById("simSubTab-stability");
+            const norwBtn = document.getElementById("simSubTab-norwegian");
+            const stabPanel = document.getElementById("stabilitySimulatorPanel");
+            const norwPanel = document.getElementById("norwegianSimulatorPanel");
+
+            if (subTab === "stability") {
+                stabBtn.className = "px-3.5 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-heading font-bold bg-white text-blue-900 shadow-sm transition cursor-pointer";
+                norwBtn.className = "px-3.5 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-heading font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+                stabPanel.classList.remove("hidden");
+                norwPanel.classList.add("hidden");
+                renderStabilitySimulator();
+            } else {
+                norwBtn.className = "px-3.5 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-heading font-bold bg-white text-blue-900 shadow-sm transition cursor-pointer";
+                stabBtn.className = "px-3.5 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-heading font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+                norwPanel.classList.remove("hidden");
+                stabPanel.classList.add("hidden");
+                renderNorwegianSimulator();
+            }
+        }
+
+        function setFactionStance(factionId, newStance) {
+            const f = stabilityFactions.find(item => item.id === factionId);
+            if (!f || f.fixed) return;
+            f.stance = newStance;
+            renderStabilitySimulator();
+        }
+
+        function resetStabilitySimulation() {
+            applyStabilityPreset("inauguration");
+            showToast("התרחיש אופס למצב יום השבעת הממשלה (58 בעד, 50 נגד)");
+        }
+
+        function applyStabilityPreset(presetName) {
+            const setStance = (id, s) => {
+                const f = stabilityFactions.find(item => item.id === id);
+                if (f) f.stance = s;
+            };
+
+            if (presetName === "inauguration") {
+                setStance("utjCoalition", "for");
+                setStance("raam", "for");
+                setStance("jointList", "abstain");
+                setStance("bennett", "against");
+                setStance("agudatRebels", "against");
+            } else if (presetName === "harediCrisis") {
+                setStance("utjCoalition", "against");
+                setStance("raam", "for");
+                setStance("jointList", "abstain");
+                setStance("bennett", "against");
+                setStance("agudatRebels", "against");
+            } else if (presetName === "raamOpposes") {
+                setStance("utjCoalition", "for");
+                setStance("raam", "against");
+                setStance("jointList", "abstain");
+                setStance("bennett", "against");
+                setStance("agudatRebels", "against");
+            } else if (presetName === "bennettJoins") {
+                setStance("utjCoalition", "for");
+                setStance("raam", "for");
+                setStance("jointList", "abstain");
+                setStance("bennett", "for");
+                setStance("agudatRebels", "for");
+            }
+            renderStabilitySimulator();
+        }
+
+        function renderStabilitySimulator() {
+            let forVotes = 0;
+            let abstainVotes = 0;
+            let againstVotes = 0;
+
+            stabilityFactions.forEach(f => {
+                if (f.stance === "for") forVotes += f.seats;
+                else if (f.stance === "abstain") abstainVotes += f.seats;
+                else againstVotes += f.seats;
+            });
+
+            const controlsGrid = document.getElementById("stabilityControlsGrid");
+            controlsGrid.innerHTML = stabilityFactions.map(f => {
+                let borderClass = "border-slate-200 bg-white";
+                if (f.stance === "for") borderClass = "border-emerald-300 bg-emerald-50/30";
+                else if (f.stance === "against") borderClass = "border-rose-300 bg-rose-50/30";
+                else borderClass = "border-amber-300 bg-amber-50/30";
+
+                let buttonsHTML = "";
+                if (f.fixed) {
+                    const label = f.stance === "for" ? "גוש תומך קבוע" : "גוש מתנגד קבוע";
+                    buttonsHTML = `<div class="mt-3 pt-2.5 border-t border-slate-200/70 text-xs font-bold text-slate-500">${label} (${f.seats} מנדטים)</div>`;
+                } else {
+                    const btnStyle = (target) => f.stance === target
+                        ? (target === "for" ? "bg-emerald-700 text-white border-emerald-700" : target === "abstain" ? "bg-amber-600 text-white border-amber-600" : "bg-rose-700 text-white border-rose-700")
+                        : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100";
+
+                    buttonsHTML = `
+                        <div class="mt-3 pt-2.5 border-t border-slate-200/70 grid grid-cols-3 gap-1.5">
+                            <button onclick="setFactionStance('${f.id}', 'for')" class="py-1.5 px-2 rounded-lg text-xs font-bold border transition cursor-pointer ${btnStyle('for')}">בעד ✓</button>
+                            <button onclick="setFactionStance('${f.id}', 'abstain')" class="py-1.5 px-2 rounded-lg text-xs font-bold border transition cursor-pointer ${btnStyle('abstain')}">נמנע/נעדר</button>
+                            <button onclick="setFactionStance('${f.id}', 'against')" class="py-1.5 px-2 rounded-lg text-xs font-bold border transition cursor-pointer ${btnStyle('against')}">נגד ✕</button>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="rounded-2xl p-4 border shadow-sm flex flex-col justify-between transition ${borderClass}">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-xs font-extrabold">${f.seats} מנדטים</span>
+                                <span class="text-xs font-bold ${f.stance === 'for' ? 'text-emerald-800' : f.stance === 'against' ? 'text-rose-800' : 'text-amber-800'}">
+                                    ${f.stance === 'for' ? 'תומכים בממשלה' : f.stance === 'against' ? 'מתנגדים' : 'נמנעים / נעדרים'}
+                                </span>
+                            </div>
+                            <h4 class="font-heading text-sm sm:text-base font-extrabold text-slate-900 mt-1">${f.name}</h4>
+                            <p class="text-xs text-slate-600 mt-1">${f.note}</p>
+                        </div>
+                        ${buttonsHTML}
+                    </div>
+                `;
+            }).join("");
+
+            const passesRegularVote = forVotes > againstVotes;
+            const oppositionHas61 = againstVotes >= 61;
+            const jointListAgainst = stabilityFactions.find(f => f.id === "jointList").stance === "against";
+
+            let noConfidenceTitle = "הממשלה שורדת (חסינה מהפלה)";
+            let noConfidenceColor = "bg-emerald-950/60 border-emerald-400/40 text-emerald-200";
+            let noConfidenceDesc = `אמנם יש ${againstVotes} מתנגדים, אך לפי סעיף 28 לחוק יסוד: הממשלה נדרש רוב של 61 ח"כים שיתמכו יחד בממשלה חלופית מוכנה. האופוזיציה של נתניהו והמפלגות הערביות אינן יכולות להסכים על ממשלה חלופית – ולכן הממשלה ממשיכה לכהן.`;
+            if (oppositionHas61 && !jointListAgainst) {
+                noConfidenceTitle = "סכנת הפלה ממשית (61 מתנגדים מימין/חרדים)";
+                noConfidenceColor = "bg-rose-950/70 border-rose-400/50 text-rose-200";
+                noConfidenceDesc = `ישנו גוש של ${againstVotes} ח"כים ללא הרשימה המשותפת המסוגל להציג ממשלה חלופית של 61 אצבעות ולהפיל את ממשלת איזנקוט באי-אמון קונסטרוקטיבי.`;
+            }
+
+            let budgetTitle = passesRegularVote ? "התקציב עובר – הממשלה שורדת!" : "מלכודת התקציב: פיזור אוטומטי לבחירות!";
+            let budgetColor = passesRegularVote
+                ? "bg-emerald-950/60 border-emerald-400/40 text-emerald-200"
+                : "bg-rose-950/70 border-rose-400/50 text-rose-200";
+            let budgetDesc = passesRegularVote
+                ? `בהצבעה על תקציב המדינה יש רוב רגיל של ${forVotes} תומכים מול ${againstVotes} מתנגדים. התקציב מאושר והכנסת אינה מתפזרת.`
+                : `בהצבעה על התקציב יש רק ${forVotes} תומכים מול ${againstVotes} מתנגדים. לפי סעיף 36א לחוק יסוד: הכנסת, אי-העברת תקציב עד 31 במרץ 2027 גורמת לפיזור אוטומטי של הכנסת ולהליכה לבחירות – גם בלי אי-אמון קונסטרוקטיבי!`;
+
+            let legTitle = passesRegularVote ? "יש רוב להעברת חוקים בכנסת" : "שיתוק חקיקתי במליאה";
+            let legColor = passesRegularVote
+                ? "bg-blue-950/60 border-blue-400/40 text-blue-200"
+                : "bg-amber-950/70 border-amber-400/50 text-amber-200";
+            let legDesc = passesRegularVote
+                ? `עם ${forVotes} תומכים מול ${againstVotes} מתנגדים (${abstainVotes} נמנעים), הקואליציה מסוגלת להעביר הצעות חוק ממשלתיות בקריאה שלישית.`
+                : `עם ${forVotes} תומכים מול ${againstVotes} מתנגדים, הממשלה אינה יכולה להעביר חוקים חדשים בכנסת, אך ממשיכה לנהל את המדינה כממשלת מיעוט כל עוד לא מוקמת ממשלה חלופית.`;
+
+            const verdictBox = document.getElementById("stabilityVerdictBox");
+            verdictBox.innerHTML = `
+                <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 space-y-5 shadow-lg">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/15 pb-4">
+                        <div>
+                            <div class="text-xs font-bold text-blue-300 uppercase tracking-wider">תוצאות ההצבעה בסימולציה (מתוך 120 ח״כים)</div>
+                            <h3 class="font-heading text-xl sm:text-2xl font-extrabold mt-1">
+                                <span class="text-emerald-400">${forVotes} בעד</span> • 
+                                <span class="text-rose-400">${againstVotes} נגד</span> • 
+                                <span class="text-amber-300">${abstainVotes} נמנעים/נעדרים</span>
+                            </h3>
+                        </div>
+                        <div class="px-4 py-2 rounded-xl bg-white/10 border border-white/15 text-xs sm:text-sm font-bold">
+                            פער בהצבעה: ${forVotes - againstVotes >= 0 ? `+${forVotes - againstVotes} לטובת הממשלה` : `${forVotes - againstVotes} לרעת הממשלה`}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="rounded-xl p-4 border ${noConfidenceColor}">
+                            <div class="text-xs font-extrabold uppercase opacity-80 mb-1">1. אי-אמון קונסטרוקטיבי (סעיף 28)</div>
+                            <h4 class="font-heading text-base font-extrabold text-white mb-1.5">${noConfidenceTitle}</h4>
+                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${noConfidenceDesc}</p>
+                        </div>
+
+                        <div class="rounded-xl p-4 border ${budgetColor}">
+                            <div class="text-xs font-extrabold uppercase opacity-80 mb-1">2. מלכודת התקציב – מרץ 2027 (סעיף 36א)</div>
+                            <h4 class="font-heading text-base font-extrabold text-white mb-1.5">${budgetTitle}</h4>
+                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${budgetDesc}</p>
+                        </div>
+
+                        <div class="rounded-xl p-4 border ${legColor}">
+                            <div class="text-xs font-extrabold uppercase opacity-80 mb-1">3. חקיקה שוטפת במליאה (סעיף 13)</div>
+                            <h4 class="font-heading text-base font-extrabold text-white mb-1.5">${legTitle}</h4>
+                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${legDesc}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectSimulatorParty(party) {
+            state.simulatorParty = party;
+            renderNorwegianSimulator();
+        }
+
+        function renderNorwegianSimulator() {
+            const totalMinisters = ministersData.length;
+            const activeMKs = ministersData.filter(m => m.knessetStatus === "mk");
+            const norwegianResigned = ministersData.filter(m => m.knessetStatus === "norwegian");
+            const externalMinisters = ministersData.filter(m => m.knessetStatus === "external");
+
+            document.getElementById("simulatorStatsBar").innerHTML = `
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+                    <div class="text-xs font-bold text-slate-500">סה״כ שרים בממשלה</div>
+                    <div class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">${totalMinisters}</div>
+                    <div class="text-xs text-slate-500 mt-0.5">כל השרים נשארים בתפקידם בממשלה</div>
+                </div>
+                <div class="bg-blue-50/70 rounded-2xl p-4 border border-blue-200">
+                    <div class="text-xs font-bold text-blue-800">שרים שהם ח״כים מכהנים</div>
+                    <div class="font-heading text-2xl sm:text-3xl font-extrabold text-blue-950 mt-1">${activeMKs.length}</div>
+                    <div class="text-xs text-blue-700 mt-0.5">מחזיקים בכובע כפול (שר + ח״כ)</div>
+                </div>
+                <div class="bg-emerald-50/80 rounded-2xl p-4 border border-emerald-300">
+                    <div class="text-xs font-bold text-emerald-800">התפטרו נורווגית מהכנסת</div>
+                    <div class="font-heading text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-1">${norwegianResigned.length}</div>
+                    <div class="text-xs text-emerald-700 mt-0.5">+${norwegianResigned.length} ח״כים חדשים נכנסו לכנסת</div>
+                </div>
+                <div class="bg-amber-50/70 rounded-2xl p-4 border border-amber-200">
+                    <div class="text-xs font-bold text-amber-800">שרים חיצוניים (לא ח״כים)</div>
+                    <div class="font-heading text-2xl sm:text-3xl font-extrabold text-amber-950 mt-1">${externalMinisters.length}</div>
+                    <div class="text-xs text-amber-700 mt-0.5">אלכס קושניר (ישראל ביתנו)</div>
+                </div>
+            `;
+
+            const countBadge = document.getElementById("norwegianEntrantsCountBadge");
+            const listEl = document.getElementById("norwegianEntrantsList");
+            countBadge.textContent = `${norwegianResigned.length} ח״כים נורווגיים נכנסו`;
+
+            if (norwegianResigned.length === 0) {
+                listEl.innerHTML = `<p class="text-slate-400">טרם הופעלו התפטרויות נורווגיות בסימולטור. לחץ על <strong>״הפעל התפטרות נורווגית״</strong> ליד כל שר/ה למטה כדי לראות מי נכנס/ת לכנסת במקומו/ה.</p>`;
+            } else {
+                listEl.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                        ${norwegianResigned.map(m => `
+                            <div class="bg-white/10 rounded-xl p-3.5 border border-emerald-400/30 flex items-start justify-between gap-3">
+                                <div>
+                                    <div class="text-xs text-emerald-300 font-bold">התפטר/ה מהכנסת: ${m.name} (${m.party})</div>
+                                    <div class="text-sm font-bold text-white mt-0.5">נכנס/ה לכנסת: ${m.nextInLine}</div>
+                                </div>
+                                <button onclick="toggleNorwegianStatus(${m.id})" class="text-xs bg-white/15 hover:bg-white/25 text-white px-2.5 py-1 rounded-lg font-semibold transition cursor-pointer shrink-0">
+                                    בטל ↺
+                                </button>
+                            </div>
+                        `).join("")}
+                    </div>
+                `;
+            }
+
+            const parties = ["הכל", ...new Set(ministersData.map(m => m.party))];
+            document.getElementById("simulatorPartyFilter").innerHTML = parties.map(p => {
+                const isActive = state.simulatorParty === p;
+                const cls = isActive
+                    ? "bg-blue-800 text-white border-blue-800"
+                    : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100";
+                return `<button onclick="selectSimulatorParty('${p.replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-lg text-xs font-bold border transition cursor-pointer ${cls}">${p}</button>`;
+            }).join("");
+
+            const visibleMinisters = state.simulatorParty === "הכל"
+                ? ministersData
+                : ministersData.filter(m => m.party === state.simulatorParty);
+
+            document.getElementById("simulatorMinistersGrid").innerHTML = visibleMinisters.map(m => {
+                const pStyle = partyStyles[m.party] || "bg-slate-100 text-slate-800 border-slate-200";
+                const isNorwegian = m.knessetStatus === "norwegian";
+                const cardBorder = isNorwegian ? "border-emerald-400 bg-emerald-50/30" : "border-slate-200 bg-white";
+
+                let actionArea = "";
+                if (!m.canNorwegian) {
+                    const reason = m.knessetStatus === "external" ? "שר חיצוני (אינו ח״כ)" : "ראש הממשלה (מנוע מחוק נורווגי)";
+                    actionArea = `<div class="mt-3 pt-3 border-t border-slate-100 text-xs font-semibold text-slate-500">${reason}</div>`;
+                } else if (isNorwegian) {
+                    actionArea = `
+                        <div class="mt-3 pt-3 border-t border-emerald-200 flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-emerald-800">✓ התפטר/ה נורווגית</span>
+                            <button onclick="toggleNorwegianStatus(${m.id})" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition cursor-pointer">
+                                החזר לכנסת ↺
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    actionArea = `
+                        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <span class="text-xs font-semibold text-slate-600">🏛️ ח״כ מכהן בכנסת</span>
+                            <button onclick="toggleNorwegianStatus(${m.id})" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition cursor-pointer">
+                                הפעל התפטרות נורווגית 🔄
+                            </button>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="rounded-2xl p-4 border shadow-sm transition flex flex-col justify-between ${cardBorder}">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <span class="px-2 py-0.5 rounded-md text-xs font-bold border ${pStyle}">${m.party}</span>
+                                <span class="text-xs text-slate-400 font-semibold">#${m.id}</span>
+                            </div>
+                            <h4 class="font-heading text-base font-extrabold text-slate-900">${m.name}</h4>
+                            <p class="text-xs font-semibold text-blue-800 mt-0.5">${m.role}</p>
+                            <p class="text-xs text-slate-600 mt-2 bg-slate-50 p-2 rounded-lg border border-slate-100 leading-relaxed">
+                                <strong>הבא/ה בתור:</strong> ${m.nextInLine}
+                            </p>
+                        </div>
+                        ${actionArea}
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function closeProfileModal() {
+            state.activeModalItemId = null;
+            document.getElementById("profileModal").classList.add("hidden");
+        }
+
+        function closeModalOnBackdrop(event) {
+            if (event.target.id === "profileModal") {
+                closeProfileModal();
+            }
+        }
+
+        function navigateModal(direction) {
+            if (state.activeModalItemId === null) return;
+            const filtered = getFilteredItems();
+            const currentIndex = filtered.findIndex(m => m.id === state.activeModalItemId);
+            if (currentIndex === -1) return;
+
+            const nextIndex = (currentIndex + direction + filtered.length) % filtered.length;
+            openProfileModal(filtered[nextIndex].id);
+        }
+
+        function copyFilteredSummary() {
+            const filtered = getFilteredItems();
+            if (filtered.length === 0) {
+                showToast("אין נתונים להעתקה בסינון הנוכחי");
+                return;
+            }
+
+            const titleText = state.mainTab === "gov"
+                ? `ממשלת ישראל ה-38 – הרכב השרים המלא (${filtered.length} שרים):`
+                : `הכנסת ה-26 – האופוזיציה והמפלגות הערביות (${filtered.length} דמויות):`;
+
+            const lines = [
+                titleText,
+                "=========================================="
+            ];
+
+            filtered.forEach((m, idx) => {
+                lines.push(`${idx + 1}. ${m.name} | ${m.role} | מפלגה: ${m.party}${m.partyNote ? ` (${m.partyNote})` : ''}`);
+                lines.push(`   • רקע תעסוקתי ואישי: ${m.occupationalBg}`);
+                lines.push(`   • רקע מפלגתי ופוליטי: ${m.politicalBg}`);
+                lines.push(`   • זיהוי פוליטי: ${m.ideologyExplanation}`);
+                lines.push("");
+            });
+
+            const textToCopy = lines.join("\n");
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = textToCopy;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            try {
+                document.execCommand("copy");
+                showToast(`הועתקו פרטי ${filtered.length} נבחרים ללוח!`);
+            } catch (err) {
+                showToast("שגיאה בהעתקת הנתונים");
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toastNotification");
+            const msgEl = document.getElementById("toastMessage");
+            msgEl.textContent = message;
+            toast.classList.remove("translate-y-24", "opacity-0");
+            setTimeout(() => {
+                toast.classList.add("translate-y-24", "opacity-0");
+            }, 3000);
+        }
+
+        window.addEventListener("DOMContentLoaded", init);
+    </script>
+</body>
+</html>
